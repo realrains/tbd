@@ -1,6 +1,6 @@
 ---
 date: 2016-06-01T20:10:46+01:00
-title: Continuous Integration (CI)
+title: 지속적 통합 (CI)
 weight: 61
 ---
 
@@ -205,20 +205,19 @@ Some store the configuration for a pipeline in VCS, and some store it somewhere 
 [branch for release](/branch-for-release/), the best CI solutions co-locate the configuration for a pipeline in the same 
 branch too.
 
-## Server/daemon implementations
+## 서버/데몬 구현
 
-* Jenkins{{< ext url="https://jenkins.io" >}} commercial service, for Jenkins Open Source{{< ext url="https://github.com/jenkinsci" >}} - on-premises installable
-* Travis-CI{{< ext url="https://travis-ci.org" >}} - cloud
-* Circle-CI{{< ext url="https://circleci.com" >}} - cloud
-* ThoughtWorks' Go CD{{< ext url="https://www.gocd.io" >}} - cloud and on-premises install
-* Codeship{{< ext url="https://codeship.com" >}} - cloud
-* Atlassian's Bamboo{{< ext url="https://www.atlassian.com/software/bamboo" >}} - on-premises install
-* JetBrains' TeamCity{{< ext url="https://www.jetbrains.com/teamcity" >}} - on-premises install
-* Microsoft's TFS platform{{< ext url="https://www.visualstudio.com/tfs" >}} - on-premises install (built into larger platform)
-* Codefresh{{< ext url="https://codefresh.io" >}} - cloud, on-premises and hybrid (bring your own runner) install
+* Jenkins{{< ext url="https://jenkins.io" >}} 상용 서비스, Jenkins 오픈 소스{{< ext url="https://github.com/jenkinsci" >}} - 온프레미스 설치 가능
+* Travis-CI{{< ext url="https://travis-ci.org" >}} - 클라우드
+* Circle-CI{{< ext url="https://circleci.com" >}} - 클라우드
+* ThoughtWorks의 Go CD{{< ext url="https://www.gocd.io" >}} - 클라우드 및 온프레미스 설치
+* Codeship{{< ext url="https://codeship.com" >}} - 클라우드
+* Atlassian의 Bamboo{{< ext url="https://www.atlassian.com/software/bamboo" >}} - 온프레미스 설치
+* JetBrains의 TeamCity{{< ext url="https://www.jetbrains.com/teamcity" >}} - 온프레미스 설치
+* Microsoft의 TFS 플랫폼{{< ext url="https://www.visualstudio.com/tfs" >}} - 온프레미스 설치 (더 큰 플랫폼에 내장)
+* Codefresh{{< ext url="https://codefresh.io" >}} - 클라우드, 온프레미스 및 하이브리드 (자체 러너 제공) 설치
 
-Note, for Jenkins, you can now use Pipeline DSL scripts (or Groovy) {{< ext url="https://jenkins.io/doc/book/pipeline/" >}} (formerly Workflow), or you can use Jenkins with GroupOn's DotCI{{< ext url="https://github.com/groupon/DotCi" >}} to co-locate the config
-with the thing being built/verified in source-control.
+참고로, Jenkins의 경우 이제 Pipeline DSL 스크립트(또는 Groovy) {{< ext url="https://jenkins.io/doc/book/pipeline/" >}} (이전의 Workflow)를 사용하거나, GroupOn의 DotCI{{< ext url="https://github.com/groupon/DotCi" >}}와 함께 Jenkins를 사용하여 소스 제어에서 빌드/검증되는 것과 함께 설정을 배치할 수 있습니다.
 
 # References elsewhere
 

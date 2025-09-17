@@ -1,6 +1,7 @@
-baseurl = "https://trunkbaseddevelopment.com/"
-languageCode = "en-us"
-title = "Trunk Based Development"
+baseurl = ""
+relativeURLs = true
+languageCode = "ko-kr"
+title = "트렁크 기반 개발"
 theme = "hugo-material-docs"
 metadataformat = "yaml"
 canonifyurls = true
@@ -10,7 +11,7 @@ googleAnalytics = "UA-24415524-3"
 [params]
 	# General information
 	author = "paul-hammant"
-	description = "A portal on this practice"
+	description = "트렁크 기반 개발에 대한 포털"
 	copyright = "TrunkBasedDevelopment.com's contributors."
 
 	# Repository
@@ -42,149 +43,148 @@ googleAnalytics = "UA-24415524-3"
 	nextPrevInSectionSortOrder = 'desc'
 	nextPrevSortOrder = 'desc'
 
-
-[social]
+[params.social]
 	twitter = ""
 	github  = "paul-hammant"
 	email   = "paul@hammant.org"
 
 [[menu.main]]
-	name   = "Introduction"
+	name   = "소개"
 	url    = "/"
 	weight = 1
 
 [[menu.main]]
-	name   = "Context"
+	name   = "배경"
 	url    = "context/"
 	weight = 5
 
 [[menu.main]]
-	name   = "Five-minute overview"
+	name   = "5분 개요"
 	url    = "5-min-overview/"
 	weight = 11
 
 [[menu.main]]
-	name   = "Deciding factors"
+	name   = "결정 요인"
 	url    = "deciding-factors/"
 	weight = 21
 
 [[menu.main]]
-	name   = "Version control system features"
+	name   = "버전 제어 시스템 기능"
 	url    = "vcs-features/"
 	weight = 31
 
 [[menu.main]]
-	name   = "Version control system choices"
+	name   = "버전 제어 시스템 선택"
 	url    = "vcs-choices/"
 	weight = 32
 
 [[menu.main]]
-	name   = "Feature flags"
+	name   = "기능 플래그"
 	url    = "feature-flags/"
 	weight = 41
 
 [[menu.main]]
-	name   = "Branch by Abstraction"
+	name   = "추상화를 통한 브랜치"
 	url    = "branch-by-abstraction/"
 	weight = 53
 
 [[menu.main]]
-	name   = "Branch for release"
+	name   = "릴리스를 위한 브랜치"
 	url    = "branch-for-release/"
 	weight = 55
 
 [[menu.main]]
-	name   = "Release from trunk"
+	name   = "트럽크에서 릴리스"
 	url    = "release-from-trunk/"
 	weight = 56
 
 [[menu.main]]
-	name   = "Styles and Trade-offs"
+	name   = "스타일과 트레이드오프"
 	url    = "styles/"
 	weight = 60
 
 [[menu.main]]
-	name   = "Continuous Integration (CI)"
+	name   = "지속적 통합 (CI)"
 	url    = "continuous-integration/"
 	weight = 61
 
 [[menu.main]]
-	name   = "Committing straight to the trunk"
+	name   = "트럽크에 직접 커밋"
 	url    = "committing-straight-to-the-trunk/"
 	weight = 62
 
 [[menu.main]]
-	name   = "Short-Lived Feature Branches"
+	name   = "단기 기능 브랜치"
 	url    = "short-lived-feature-branches/"
 	weight = 63
 
 [[menu.main]]
-	name   = "Continuous Code Review"
+	name   = "지속적 코드 리뷰"
 	url    = "continuous-review/"
 	weight = 65
 
 [[menu.main]]
-	name   = "Continuous Delivery (CD)"
+	name   = "지속적 전달 (CD)"
 	url    = "continuous-delivery/"
 	weight = 71
 
 [[menu.main]]
-	name   = "Concurrent development of consecutive releases"
+	name   = "연속 릴리스의 동시 개발"
 	url    = "concurrent-development-of-consecutive-releases/"
 	weight = 75
 
 [[menu.main]]
-	name   = "Application strangulation"
+	name   = "애플리케이션 스트랭글레이션"
 	url    = "strangulation/"
 	weight = 78
 
 [[menu.main]]
-	name   = "Observed habits"
+	name   = "관찰된 습관"
 	url    = "observed-habits/"
 	weight = 81
 
 [[menu.main]]
-	name   = "You're doing it wrong"
+	name   = "잘못 하고 계십니다"
 	url    = "youre-doing-it-wrong/"
 	weight = 91
 
 [[menu.main]]
-	name   = "Alternative branching models"
+	name   = "대안 브랜치 모델"
 	url    = "alternative-branching-models/"
 	weight = 101
 
 [[menu.main]]
-	name   = "Monorepos"
+	name   = "모노레포"
 	url    = "monorepos/"
 	weight = 111
 
 [[menu.main]]
-	name   = "Expanding Contracting Monorepos"
+	name   = "확장 축소 모노레포"
 	url    = "expanding-contracting-monorepos/"
 	weight = 112
 
 [[menu.main]]
-	name   = "Game Changers"
+	name   = "게임 체인저"
 	url    = "game-changers/"
 	weight = 121
 
 [[menu.main]]
-	name   = "Publications"
+	name   = "출판물"
 	url    = "publications/"
 	weight = 131
 
 [[menu.main]]
-	name   = "Book on this topic"
+	name   = "이 주제에 대한 책"
 	url    = "book/"
 	weight = 132
 
 [[menu.main]]
-	name   = "Key to branch diagrams"
+	name   = "브랜치 다이어그램 범례"
 	url    = "key/"
 	weight = 141
 
 [[menu.main]]
-	name   = "Contributions"
+	name   = "기여"
 	url    = "contributions/"
 	weight = 151
 
@@ -193,6 +193,11 @@ googleAnalytics = "UA-24415524-3"
 	fractions = true
 	smartDashes = true
 	plainIDAnchors = true
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
 
 [sitemap]
   changefreq = "weekly"

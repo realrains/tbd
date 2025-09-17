@@ -1,77 +1,48 @@
 ---
 date: 2016-06-05T20:10:46+01:00
-title: Continuous Code Review 
+title: 지속적 코드 리뷰
 weight: 65
 ---
 
-## The high bar today
+## 오늘날의 높은 기준
 
-Continuous Code Review is where the team commits to processing proposed commits (to trunk) from teammates' trunk speedily. 
+지속적 코드 리뷰는 팀이 팀원들로부터 제안된 커밋(트렁크로)을 신속하게 처리하기로 약속하는 것입니다.
 
-The idea is that a system (the code portal probably) allows developers to package up commits for code review and get 
-that in front of peers quickly. And that peer developers make a commitment to do code reviews objectively and quickly. 
+아이디어는 시스템(아마도 코드 포털)이 개발자들이 코드 리뷰를 위한 커밋을 패키지화하고 동료들 앞에 빠르게 제시할 수 있게 하는 것입니다. 그리고 동료 개발자들이 객관적이고 빠르게 코드 리뷰를 하겠다는 약속을 하는 것입니다.
 
-There is a cost to multi-tasking, so maybe someone in the dev team who is between work items at that moment should focus 
-on the review before they start new work. With a continuous review ethos, it is critical that code reviews are not 
-allowed to back up.
+멀티태스킹에는 비용이 들기 때문에, 그 순간 작업 항목들 사이에 있는 개발팀의 누군가가 새로운 작업을 시작하기 전에 리뷰에 집중해야 할 수도 있습니다. 지속적 리뷰 정신으로는 코드 리뷰가 밀리도록 허용하지 않는 것이 중요합니다.
 
-Companies doing Extreme Programming, often allow that pair of eyes to count as a review. Some companies require 
-multiple reviews of code. For "the pair as reviewers too" scenario, one might have been enough and that commit will 
-land in the trunk, without others looking at it. Five minutes and 20 seconds into Guido van Rossum's famous 2006 Mondrian 
-presentation, he states "code review is a best alternative to pair programming", and that it is "basically 
-asynchronous pair-programming".
+Extreme Programming을 하는 회사들은 종종 그 한 쌍의 눈이 리뷰로 간주되도록 허용합니다. 일부 회사들은 코드의 여러 리뷰를 요구합니다. "리뷰어로서의 페어" 시나리오의 경우, 하나로 충분했을 수 있고 그 커밋은 다른 사람들이 보지 않고도 트렁크에 착지할 것입니다. Guido van Rossum의 유명한 2006년 Mondrian 프레젠테이션에서 5분 20초 지점에, 그는 "코드 리뷰는 페어 프로그래밍의 최고 대안"이라고 말하며, 그것은 "기본적으로 비동기 페어 프로그래밍"이라고 합니다.
 
-### Pull Requests (PRs)
+### 풀 리퀘스트 (PRs)
 
-The pull-request (PR) model introduced by GitHub is the dominant code review model today. The concept was available 
-from GitHub's launch in 2008 and has revolutionized both open source and enterprise software development. Google were
-secretly doing the same thing with custom tooling around their Perforce install from about 2005, and Guido's
-presentation on Mondrian in 2006 (as mentioned) leaked that to the world (see below).
+GitHub에서 도입한 풀 리퀘스트(PR) 모델은 오늘날 지배적인 코드 리뷰 모델입니다. 이 개념은 2008년 GitHub 출시부터 사용 가능했으며 오픈 소스와 엔터프라이즈 소프트웨어 개발 모두를 혁신했습니다. Google은 2005년경부터 Perforce 설치 주변의 커스텀 툴링으로 비밀리에 같은 일을 하고 있었고, 2006년 Mondrian에 대한 Guido의 프레젠테이션(앞서 언급한)이 이를 세상에 누출했습니다(아래 참조).
 
-A PR is one
-or more commits towards a goal described in an accompanying piece of text. The act of creating the PR from the branch
-signals the end (or a pause) in work, and the wish for the reviewers to get busy (and the CI daemon to wake up and 
-build/verify the branch). There are caveats though.
+PR은 첨부된 텍스트에서 설명된 목표를 향한 하나 이상의 커밋입니다. 브랜치에서 PR을 생성하는 행위는 작업의 끝(또는 일시 정지)을 신호하며, 리뷰어들이 바빠지기를 바라는 것입니다(그리고 CI 데몬이 깨어나서 브랜치를 빌드/검증하기를). 하지만 주의사항이 있습니다.
 
-#### Open Source contributions via PRs
+#### PR을 통한 오픈 소스 기여
 
-These can come from anyone who has an account on GitHub (or equivalent). They will have forked your repository and the 
-PR will be about commits that would come back to your repository. They may delete their repository after you consume
-their commits. If these are unsolicited you may well
-take your time reviewing them. Indeed you may never consume them, if you don't like them. Hardly continuous, but open
-source is mostly a volunteer activity.
+이들은 GitHub(또는 동등한 플랫폼)에 계정을 가진 누구에게서나 올 수 있습니다. 그들은 당신의 저장소를 포크했을 것이고 PR은 당신의 저장소로 다시 올 커밋에 관한 것일 것입니다. 당신이 그들의 커밋을 소비한 후에 그들의 저장소를 삭제할 수도 있습니다. 이것들이 요청되지 않은 것이라면 당신은 충분히 시간을 들여 리뷰할 수 있습니다. 실제로 마음에 들지 않으면 절대 소비하지 않을 수도 있습니다. 거의 지속적이지 않지만, 오픈 소스는 대부분 자원봉사 활동입니다.
 
-#### PRs from colleagues
+#### 동료로부터의 PR
 
-Regardless of branching model, the wish is for the PR to be reviewed fairly quickly. On GitHub (and possibly others) the PR
-can come from a fork or a branch in the main repo. There is little difference to the processing of these. In Trunk-Based 
-Development teams, the PR should be on a [short-lived feature branch](/short-lived-feature-branches/) and processed very 
-quickly by reviews towards merging back to trunk/main. A few minutes for the review is best, and tens of minutes 
-acceptable. More than a hour or two, and you are negatively affecting cycle times.
+브랜칭 모델에 관계없이, PR이 상당히 빠르게 리뷰되기를 바랍니다. GitHub(그리고 아마 다른 것들)에서 PR은 포크나 메인 저장소의 브랜치에서 올 수 있습니다. 이들의 처리에는 거의 차이가 없습니다. 트렁크 기반 개발 팀에서, PR은 [단기 기능 브랜치](/short-lived-feature-branches/)에 있어야 하고 트렁크/메인으로 다시 병합하기 위해 리뷰에 의해 매우 빠르게 처리되어야 합니다. 리뷰를 위해 몇 분이 최선이고, 수십 분은 허용 가능합니다. 한두 시간 이상이면 사이클 시간에 부정적인 영향을 미칩니다.
 
-The short-lived feature branch may have received many commits before the developer initiated the pull request. Some 
-developers will squash (rebase) the changes into a single commit before starting code review. Some teams have a policy 
-in favor of or against squash/rebase. 
+단기 기능 브랜치는 개발자가 풀 리퀘스트를 시작하기 전에 많은 커밋을 받았을 수 있습니다. 일부 개발자들은 코드 리뷰를 시작하기 전에 변경사항을 단일 커밋으로 스쿼시(리베이스)할 것입니다. 일부 팀들은 스쿼시/리베이스에 찬성하거나 반대하는 정책을 가지고 있습니다.
 
-{{< note title="Common Code Owners" >}}
-Commits being reviewed are never rejected for "Only I am allowed to change source in this package" reasons. Rejections
-must be for objective and published reasons.
+{{< note title="공통 코드 소유자" >}}
+리뷰되는 커밋은 "이 패키지의 소스를 변경할 수 있는 것은 나뿐"이라는 이유로 절대 거부되지 않습니다. 거부는 객관적이고 공개된 이유여야 합니다.
 {{< /note >}}
 
-## Enterprise code review - as it was
+## 엔터프라이즈 코드 리뷰 - 과거의 모습
 
-In enterprises, if code review was done at all prior to 2008, it was done in a batch, and probably a group activity. 
-It was often abhorred as it gave a lead developer/architect a moment to set an agenda, round on a large portion of the 
-attendees and make sure that their own code flubs were not discussed at all.
+엔터프라이즈에서 2008년 이전에 코드 리뷰가 전혀 이루어졌다면, 그것은 배치로, 그리고 아마도 그룹 활동으로 이루어졌습니다. 그것은 종종 혐오스러웠는데, 리드 개발자/아키텍트가 의제를 설정하고, 참석자들의 많은 부분을 공격하며, 자신의 코드 실수는 전혀 논의되지 않도록 하는 순간을 제공했기 때문입니다.
 
-Historically, open source teams never had the luxury of procrastinating about code review. They either did code reviews 
-as they went (perhaps days were the review cadence, not hours or minutes), or they did not bother at all.
+역사적으로, 오픈 소스 팀들은 코드 리뷰에 대해 미루는 사치를 절대 가져본 적이 없었습니다. 그들은 진행하면서 코드 리뷰를 했거나(아마도 며칠이 리뷰 주기였지, 시간이나 분이 아니라), 아니면 전혀 신경 쓰지 않았습니다.
 
-## See also
+## 참조
 
-See [Game Changers - Google's Mondrian](/game-changers/index.html#google-s-internal-devops-2006-onwards) and 
-[Game Changers - GitHub's Pull Requests](/game-changers/index.html#github-s-entire-platform-2008-onwards) for the industry impact of continuous code 
-review.
+지속적 코드 리뷰의 업계 영향에 대해서는 [게임 체인저 - Google의 Mondrian](/game-changers/index.html#google-s-internal-devops-2006-onwards)과 [게임 체인저 - GitHub의 풀 리퀘스트](/game-changers/index.html#github-s-entire-platform-2008-onwards)를 참조하세요.
 
 # References elsewhere
 

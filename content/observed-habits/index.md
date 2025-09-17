@@ -1,129 +1,117 @@
 ---
 date: 2016-08-01T09:42:02+05:00
-title: Observed habits
+title: 관찰된 습관
 weight: 81
 ---
 
 ## No Code Freeze
 
-Developers living in a Trunk-Based Development reality, mostly do not experience variance in their days or weeks on the 
-trunk. In particular, there is no "we're close to a release so let's freeze code", and generally there is no indication 
-of a slowdown in proximity to a release.  Sure, a couple of developers out of a team might be assigned to bug-fixing closer
-to the release but everyone else is going to work at full speed. 
+트렁크 기반 개발 현실에서 살고 있는 개발자들은 대부분 트렁크에서의 일상이나 주간 업무에서 변화를 경험하지 않습니다.
+특히 "릴리스가 가까우니까 코드를 동결하자"는 일이 없으며, 일반적으로 릴리스 근접 시에 둔화의 징후가 없습니다.
+물론 팀에서 몇 명의 개발자가 릴리스에 가까운 시점에 버그 수정에 배정될 수 있지만 나머지는 모두 전속력으로 작업할 것입니다.
 
-Generally speaking, the trunk is a place to firehose commits into, and the habits of the developers are such that 
-everything is ready to go live. If a team is doing 12 releases a year, then a release branch that is cut on the just in time 
-basis and is the one that is observed to be 'frozen' because of the absence of developers. Refer [branch for release](/branch-for-release/).
+일반적으로 말해서, 트렁크는 커밋을 쏟아붓는 곳이며, 개발자들의 습관은 모든 것이 라이브로 갈 준비가 되어 있도록 하는 것입니다.
+팀이 연간 12번의 릴리스를 한다면, 적시에 기반으로 잘라낸 릴리스 브랜치가 개발자들의 부재로 인해 '동결된' 것으로 관찰됩니다.
+[릴리스를 위한 브랜치](/branch-for-release/) 참조.
 
 ### Every Day is the same
 
-Ignoring meetings, developers commit/push at the same rate and to the same place regardless of the day of the week or 
-the week of the month. This is a reinforcement of the "No Code Freeze" rule above. Sure a small subset of the team
-may focus on an imminent release (bug fixes in the trunk, cherry-picked to the release branch), but the majority
-should be focusing on 'business as usual' implementation of functionality for a future release.
+미팅을 제외하고, 개발자들은 요일이나 월의 주차에 관계없이 동일한 비율로 동일한 장소에 커밋/푸시합니다.
+이는 위의 "코드 동결 없음" 규칙의 강화입니다. 물론 팀의 작은 부분집합이 임박한 릴리스에 집중할 수 있지만
+(트렁크의 버그 수정, 릴리스 브랜치로 체리픽), 대부분은 향후 릴리스를 위한 '평상시 업무' 기능 구현에 집중해야 합니다.
 
 ## Quick Reviews
 
-Teams doing Trunk-Based Development know that their commits/pushes will be scrutinized by others, as soon
-as they have landed on the shared trunk. They are keen on bringing that forward, not delaying it, so they may prefer to 
-pair-program on code changes. Or they may ask colleagues for a code review at the time the change is submitted to be 
-merged into the trunk.
+트렁크 기반 개발을 하는 팀들은 자신들의 커밋/푸시가 공유 트렁크에 착륙하자마자 다른 사람들에 의해 면밀히 검토될 것임을 알고 있습니다.
+그들은 이것을 앞당기는 데 열심이며, 지연시키지 않으므로 코드 변경에 대해 페어 프로그래밍을 선호할 수 있습니다.
+또는 변경 사항이 트렁크에 병합되도록 제출될 때 동료들에게 코드 리뷰를 요청할 수 있습니다.
 
 ## Chasing HEAD
 
-Trunk-Based Development teams update/pull/sync from the shared trunk often. Many times a day in fact. 
+트렁크 기반 개발 팀은 공유 트렁크에서 자주 업데이트/풀/동기화합니다. 실제로 하루에 여러 번씩 말입니다. 
 
 ## Running the build locally
 
-Developers practicing Trunk-Based Development run the build before a commit/push in order to not break the build. 
-This one practice, for very small teams, allows them to not set up a CI server until later. If they cannot push their 
-commits to the shared trunk because someone else beat them to it then they have to do another update/sync/pull and
-another build and push their revised commit(s). "It worked on my machine" says the developer that does not 
-want to confess to breaking the build (assuming quick reliable idempotent builds).
+트렁크 기반 개발을 실천하는 개발자들은 빌드를 깨뜨리지 않기 위해 커밋/푸시 전에 빌드를 실행합니다.
+이 하나의 관행은 매우 작은 팀의 경우 나중까지 CI 서버를 설정하지 않을 수 있게 해줍니다.
+다른 사람이 먼저 했기 때문에 공유 트렁크에 커밋을 푸시할 수 없다면, 다른 업데이트/동기화/풀과
+다른 빌드를 해서 수정된 커밋을 푸시해야 합니다. "내 머신에서는 작동했다"고 빌드를 깨뜨렸다고
+인정하기 싫어하는 개발자가 말합니다(빠르고 신뢰할 수 있는 멱등적 빌드를 가정할 때).
 
 ## Facilitating commits
 
-Because everyone in a team is chasing HEAD of the trunk, there could be a moment where one change is imagined that
-could inconvenience everyone else in some way. Say a big directory rename as part of an extensive rework of the 
-source with it. It could be that the developer performing those two changes does the rename first and pushes it through to 
-the trunk where everyone will get it on the next pull/sync/update. It might be that if separated somehow, the rename
-on its own is easier to consume by teammates, with the second being a relatively smaller commit later.
+팀의 모든 사람이 트렁크의 HEAD를 쫓고 있기 때문에, 어떤 식으로든 다른 모든 사람에게 불편을 줄 수 있는
+한 가지 변경이 상상되는 순간이 있을 수 있습니다. 예를 들어 소스의 광범위한 재작업의 일부로 큰 디렉토리 이름 변경이 있다고 하면,
+이 두 변경을 수행하는 개발자가 먼저 이름 변경을 하고 다음 풀/동기화/업데이트에서 모든 사람이 받을 트렁크로 푸시할 수 있습니다.
+어떻게든 분리된다면, 이름 변경 자체만으로는 팀원들이 소비하기 더 쉽고, 두 번째는 나중에 상대적으로 더 작은 커밋이 될 수 있습니다.
 
-Git and Mercurial track files through their content rather than by directory and file name, so they make light of the 
-situation described above, anyway.
+Git과 Mercurial은 디렉토리와 파일 이름보다는 내용을 통해 파일을 추적하므로, 어쨌든 위에서 설명한 상황을 가볍게 만듭니다.
 
 ## Powering through broken builds
 
-So because of that lazy developer, or the flaky build, or pure accident of timing (Google has a commit every 30 
-seconds into their monorepo - there must be quantum entangled commits on a 0.0001% basis), the trunk will be observed 
-to be broken occasionally. 
+그 게으른 개발자 때문에, 또는 불안정한 빌드, 또는 순수한 타이밍의 사고 때문에(구글은 모노레포에 30초마다 커밋을 가지고 있습니다
+- 0.0001% 기준으로 양자 얽힌 커밋들이 있을 것입니다), 트렁크는 가끔 깨진 것으로 관찰될 것입니다.
 
-The best implementations are going to perform automatic rollback of a broken commit that lands in the trunk. The 
-developer gets notified and they get to fix it quietly on their workstation.
+최고의 구현은 트렁크에 착륙한 깨진 커밋의 자동 롤백을 수행할 것입니다.
+개발자는 통지를 받고 그들의 워크스테이션에서 조용히 수정할 수 있습니다.
 
-A developer wanting to update/pull/sync from the shared trunk often runs the risk of encountering that 
-statistically improbable broken build. They do not want to have the commits that broke the trunk, on their workstation
-if they are developing. So what they do is update/pull/sync to the last known good commit, and only go further
-ahead when the trunk build is officially repaired. This way they know they can stay 'green' on their workstation. Some 
-companies engineer a system where the last known good commit hash/number is stored in a network share, and a shell 
-script used for update/pull/sync does so to that instead of HEAD revision.
+공유 트렁크에서 업데이트/풀/동기화하려는 개발자는 종종 통계적으로 일어날 수 없는 깨진 빌드를 만날 위험에 처합니다.
+그들이 개발 중이라면 워크스테이션에 트렁크를 깨뜨린 커밋을 갖고 싶어하지 않습니다.
+그래서 그들이 하는 일은 마지막 알려진 좋은 커밋으로 업데이트/풀/동기화하고,
+트렁크 빌드가 공식적으로 수리되었을 때만 더 앞으로 나가는 것입니다.
+이렇게 하면 워크스테이션에서 '그린' 상태를 유지할 수 있다는 것을 알 수 있습니다.
+일부 회사는 마지막 알려진 좋은 커밋 해시/번호가 네트워크 공유에 저장되고,
+업데이트/풀/동기화에 사용되는 셸 스크립트가 HEAD 리비전 대신 그것을 사용하는 시스템을 엔지니어링합니다.
 
 ### Build Cop
 
-If the Continuous Integration server is batching commits to trunk in each build, or the elapsed time for a build is 
-long then a "build cop" role might be required within the team to help sort out build breakages. Sadly that 
-means that locking the trunk to prevent further checkins on top of the broken one might be necessary as some form
-of bisecting is performed to work out which commit broke the build and should be rolled back. Obviously a Continuous
-Integration server setup that can run one build per commit is best.
+지속적 통합 서버가 각 빌드에서 트렁크로의 커밋을 일괄 처리하고 있거나, 빌드에 걸리는 시간이 길다면
+빌드 파손을 정리하는 데 도움이 되는 "빌드 경찰" 역할이 팀 내에서 필요할 수 있습니다.
+안타깝게도 이는 어떤 커밋이 빌드를 깨뜨렸고 롤백되어야 하는지 알아내기 위해 어떤 형태의 이분탐색이 수행되는 동안
+깨진 것 위에 추가 체크인을 방지하기 위해 트렁크를 잠그는 것이 필요할 수 있음을 의미합니다.
+분명히 커밋당 하나의 빌드를 실행할 수 있는 지속적 통합 서버 설정이 최고입니다.
 
 ## Shared Nothing
 
-Developers on their workstations rely on a 'microcosm' setup for the application or service 
-they are developing. They can:
+개발자들은 자신의 워크스테이션에서 개발 중인 애플리케이션이나 서비스를 위한 '마이크로코즘' 설정에 의존합니다. 그들은 다음을 할 수 있습니다:
 
-* bring up the application on their workstation and play with it. 
-* run all unit, integration and functional tests against it locally
+* 워크스테이션에서 애플리케이션을 실행하고 조작해 볼 수 있습니다.
+* 모든 단위, 통합 및 기능 테스트를 로컬에서 실행할 수 있습니다.
 
-Shared nothing requires significant discipline to achieve. It generally means that no TCP-IP leaves the developers 
-box, and being able to prove that by running those operations while disconnected from the network.  The 
-implementing of the wire mocking (service virtualization) of dependent tiers outside the team, is a given. The highest 
-accomplished Trunk-Based Development teams employ mocking of tiers within the same application, in order to make 
-tests fast and stable. Technologies such as Mountebank{{< ext url="http://www.mbtest.org" >}} make 
-programming working with wire mocking easy. Tiers refer to a layer-cake view of an applications construction, of course.
+공유하지 않는 것(Shared Nothing)은 달성하기 위해 상당한 규율이 필요합니다. 일반적으로 개발자 박스에서 TCP-IP가 나가지 않는다는 것을 의미하며,
+네트워크에서 연결을 끊은 상태에서 해당 작업들을 실행함으로써 그것을 증명할 수 있어야 합니다.
+팀 외부의 종속 계층에 대한 와이어 모킹(서비스 가상화) 구현은 당연한 것입니다. 가장 뛰어난 트렁크 기반 개발 팀들은
+테스트를 빠르고 안정적으로 만들기 위해 동일한 애플리케이션 내의 계층들도 모킹을 사용합니다.
+Mountebank{{< ext url="http://www.mbtest.org" >}}와 같은 기술들은 와이어 모킹과 함께 프로그래밍 작업을 쉽게 만듭니다.
+계층은 물론 애플리케이션 구조의 레이어 케이크 관점을 의미합니다.
 
-With a Microcosm strategy which delivers shared nothing for a developer workstation, it is acknowledged that 
-non-functional consistency with production has been thrown out of the window and that only functional correctness
-is being honored.  This is only really any good for the act of development on a workstation, and the verification of 
-that (per commit) by a Continuous Integration daemon.  
+개발자 워크스테이션에 대해 공유하지 않는 것을 제공하는 마이크로코즘 전략에서는, 프로덕션과의 비기능적 일관성이 창 밖으로 던져졌고
+기능적 정확성만 존중되고 있다는 것이 인정됩니다. 이것은 워크스테이션에서의 개발 행위와 지속적 통합 데몬에 의한 (커밋당) 검증에만 정말 유용합니다.
 
-Your team will need many named QA environments, and many named 
-user acceptance testing (UAT) environments. Each of those with different rules about the frequency of deployment, and even perhaps even 
-a temporarily reservation for different reasons. Those environments pull together **real** dependent services 
-and integrated applications. As much as possible those environments should not have shared services. 
+팀은 많은 명명된 QA 환경과 많은 명명된 사용자 수용 테스트(UAT) 환경이 필요할 것입니다.
+각각은 배포 빈도에 대한 다른 규칙과 심지어 다른 이유로 인한 임시 예약을 가집니다.
+이러한 환경들은 **실제** 종속 서비스와 통합된 애플리케이션을 함께 가져옵니다. 가능한 한 이러한 환경들은 공유 서비스를 갖지 않아야 합니다.
 
-Companies often make a classic mistake when buying software in that they (say) buy one license for prod, and another 
-for all dev, QA, and UAT, meaning the DevOps team had configured it as shared for all those environments, with a 
-wide-ranging negative impact on productivity and quality for innumerable and sometimes subtle psychological reasons.
+회사들은 소프트웨어를 구매할 때 종종 고전적인 실수를 하는데, (예를 들어) 프로덕션용 라이선스 하나와
+모든 개발, QA, UAT용 라이선스 하나를 구매한다는 것입니다. 이는 DevOps 팀이 모든 환경에 대해 공유로 구성했다는 것을 의미하며,
+셀 수 없고 때로는 미묘한 심리적 이유로 생산성과 품질에 광범위한 부정적 영향을 미칩니다.
 
 ## Common code ownership
 
-Committing to the trunk many times a day requires a broad sense of ownership to code, and a willingness to allow 
-developers to contribute changes to sections of an application or service that they have not previously be involved 
-with. This privilege does come with responsibilities and checks. The former is to standards, and the checks are by the CI server, 
-and by humans who should honor to do a speedy code review. That last, for the highest performing teams, means as soon
-as the proposed commit is ready.
+하루에 여러 번 트렁크에 커밋하는 것은 코드에 대한 광범위한 소유 의식과 이전에 관여하지 않았던 애플리케이션이나 서비스의 섹션에
+개발자들이 변경 사항을 기여할 수 있도록 허용하려는 의지를 필요로 합니다. 이 특권에는 책임과 검사가 따릅니다.
+전자는 표준에 대한 것이고, 검사는 CI 서버와 신속한 코드 리뷰를 수행하겠다고 약속해야 하는 사람들에 의해 이루어집니다.
+가장 높은 성과를 내는 팀에게 마지막은 제안된 커밋이 준비되는 즉시를 의미합니다.
 
 ## Always Release Ready
 
-Not only do developers practicing Trunk-Based Development not break the build with any commit, they also sign up to
-being able to go live at short notice. For example, one hour, if the CIO visits and says it is going to happen. That
-means there is a bunch of automated tests that come with the build.
+트렁크 기반 개발을 실천하는 개발자들은 어떤 커밋으로도 빌드를 깨뜨리지 않을 뿐만 아니라, 짧은 통지로 라이브에 갈 수 있다고 약속합니다.
+예를 들어, CIO가 방문해서 그렇게 할 것이라고 말한다면 한 시간 내에 말입니다. 이는 빌드와 함께 오는 많은 자동화된 테스트가 있다는 것을 의미합니다.
 
 ## Thin vertical slices
 
-Where possible stories or tasks that have been pulled from the backlog should be achievable by a developer or pair of
-developers in a short period of time, and in a small number of commits. They should also transcend all the apparent 
-tiers of the stack, and not have to jump between developers with specialized knowledge in order to be able to 
-completed. The Agile industry donates the INVEST{{< ext url="https://en.wikipedia.org/wiki/INVEST_(mnemonic)" >}} principle 
-as well as "Thin Vertical Slices"{{< ext url="http://www.scruminc.com/wp-content/uploads/2015/06/User-Stories-2.0.pdf" >}} 
-for this purpose, and that are great enablers of high throughput commits to the trunk, and always being release ready.
+가능한 경우 백로그에서 가져온 스토리나 작업은 개발자나 개발자 쌍이 짧은 시간 내에 그리고 적은 수의 커밋으로 달성할 수 있어야 합니다.
+또한 스택의 모든 명백한 계층을 초월해야 하며, 완료하기 위해 전문 지식을 가진 개발자들 사이를 점프할 필요가 없어야 합니다.
+Agile 업계는 이 목적을 위해 INVEST{{< ext url="https://en.wikipedia.org/wiki/INVEST_(mnemonic)" >}} 원칙과
+"얇은 수직 슬라이스"{{< ext url="http://www.scruminc.com/wp-content/uploads/2015/06/User-Stories-2.0.pdf" >}}를 제공하며,
+이들은 트렁크에 대한 고처리량 커밋과 항상 릴리스 준비 상태의 훌륭한 가능자입니다.

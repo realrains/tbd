@@ -1,99 +1,81 @@
 ---
 date: 2015-01-01T21:07:33+01:00
-title: Introduction
+title: 소개
 type: index
 weight: 1
 ---
 
-## One line summary
+## 한 줄 요약
 
-A source-control branching model, where developers collaborate on code in a single branch called 'trunk' *,
-resist any pressure to create other long-lived development branches by employing documented techniques. They
-therefore avoid merge hell, do not break the build, and live happily ever after.
+개발자들이 'trunk'*라고 불리는 단일 브랜치에서 코드를 협업하는 소스 제어 브랜치 모델로,
+문서화된 기법을 사용하여 다른 장기간 개발 브랜치를 만들라는 압력에 저항합니다. 따라서
+병합 지옥을 피하고, 빌드를 깨뜨리지 않으며, 행복하게 살았습니다.
 
- &ast; *main* for the Git community since 2020 (`master` with unsavory connotations before)
+ &ast; 2020년부터 Git 커뮤니티에서는 *main* (이전에는 부적절한 의미의 `master`)
 
-## Shared branches off mainline/main/trunk are bad at any release cadence:
+## 메인라인/main/trunk에서 분기된 공유 브랜치는 모든 릴리스 주기에서 나쁩니다:
 
 ![](trunk1a.png)
 
-## Trunk-Based Development For Smaller Teams:
+## 소규모 팀을 위한 트렁크 기반 개발:
 
 ![](trunk1b.png)
 
-## Scaled Trunk-Based Development:
+## 확장된 트렁크 기반 개발:
 
 ![](trunk1c.png)
 
-## Elaboration, Claims and Caveats
+## 세부 설명, 주장 및 주의사항
 
 ![](ix_key.png)
 
-Trunk-Based Development is a key enabler of [Continuous Integration](/continuous-integration/) and by extension
-[Continuous Delivery](/continuous-delivery/). When individuals on a team are committing their changes to the trunk
-multiple times a day it becomes easy to satisfy the core requirement of Continuous Integration that all team
-members commit to trunk at least once every 24 hours. This ensures the codebase is always releasable on demand
-and helps to make Continuous Delivery a reality.
+트렁크 기반 개발은 [지속적 통합](/continuous-integration/)의 핵심 촉진자이며, 확장하여
+[지속적 전달](/continuous-delivery/)의 핵심 촉진자입니다. 팀의 개인들이 하루에 여러 번 트렁크에 변경사항을 커밋할 때,
+모든 팀 구성원이 최소 24시간마다 한 번씩 트렁크에 커밋한다는 지속적 통합의 핵심 요구사항을
+쉽게 만족시킬 수 있습니다. 이는 코드베이스가 항상 요청 시 릴리스 가능하도록 보장하고
+지속적 전달을 현실로 만드는 데 도움이 됩니다.
 
-The dividing line between small team Trunk-Based Development and scaled Trunk-Based Development is a subject to team size and commit rate consideration. The precise moment a dev team is no longer "small" and has transitioned to "scaled" is subject to practitioner debate.  Regardless, teams perform a full "pre integrate" build (compile, unit tests, integration tests) on their dev workstations before committing/pushing for others (or bots) to see.
+소규모 팀 트렁크 기반 개발과 확장된 트렁크 기반 개발 사이의 경계선은 팀 크기와 커밋 비율을 고려해야 합니다. 개발 팀이 더 이상 "소규모"가 아니고 "확장된" 상태로 전환된 정확한 순간은 실무자들의 논쟁거리입니다. 그럼에도 불구하고, 팀은 다른 사람들(또는 봇)이 볼 수 있도록 커밋/푸시하기 전에 개발 워크스테이션에서 전체 "사전 통합" 빌드(컴파일, 단위 테스트, 통합 테스트)를 수행합니다.
 
-### Claims
+### 주장
 
-- You should do Trunk-Based Development instead of GitFlow and other branching models that feature multiple long-running branches
-- You can either do a direct to trunk commit/push (v small teams) or a Pull-Request workflow as long as those feature branches
-  are short-lived and the product of a single dev-workstation , whether done solo, pair-programmed, or mob. If the mob is bigger and the change more all-encompassing, techniques should include feature flags, branch by abstraction and "don't break the build"
+- GitFlow와 여러 장기 실행 브랜치를 특징으로 하는 다른 브랜치 모델 대신 트렁크 기반 개발을 해야 합니다
+- 직접 트렁크 커밋/푸시(매우 소규모 팀) 또는 풀 리퀘스트 워크플로를 할 수 있습니다. 단, 이러한 기능 브랜치가 단기간이고 솔로, 페어 프로그래밍 또는 몹 프로그래밍 여부에 관계없이 단일 개발 워크스테이션의 산물이어야 합니다. 몹이 더 크고 변경사항이 더 포괄적인 경우, 기법에는 기능 플래그, 추상화를 통한 브랜치 및 "빌드를 깨뜨리지 마세요"가 포함되어야 합니다
 
-Of course, "Dev workstation" requires some  interpretation in recent years.  Development may be in a VM, or a dev container of sorts. Those could be local or in a cloud somewhere.
+물론, "개발 워크스테이션"은 최근 몇 년간 어느 정도 해석이 필요합니다. 개발은 VM이나 개발 컨테이너에서 이루어질 수 있습니다. 이들은 로컬이거나 어딘가 클라우드에 있을 수 있습니다.
 
-### Caveats
+### 주의사항
 
-- Depending on the team size, and the rate of commits,
-  [short-lived feature branches](/short-lived-feature-branches/) are used for
-  code-review and build checking (CI), but not artifact creation or publication, to happen before commits land in the trunk for other developers to depend on.
-  Such branches allow developers to engage in [eager and continuous code review](/continuous-review/) of contributions
-  before their code is integrated into the trunk. Very small teams may [commit direct to the trunk](/committing-straight-to-the-trunk/).
+- 팀 규모와 커밋 비율에 따라, [단기간 기능 브랜치](/short-lived-feature-branches/)를 코드 리뷰와 빌드 검사(CI)에 사용하지만, 아티팩트 생성이나 배포에는 사용하지 않으며, 커밋이 트렁크에 반영되어 다른 개발자들이 의존하기 전에 사용합니다. 이러한 브랜치를 통해 개발자들은 코드가 트렁크에 통합되기 전에 [적극적이고 지속적인 코드 리뷰](/continuous-review/)를 할 수 있습니다. 매우 소규모 팀의 경우 [트렁크에 직접 커밋](/committing-straight-to-the-trunk/)할 수도 있습니다.
 
-- Depending on the intended release cadence, there may be [release branches](/branch-for-release/) that are cut from the trunk on
-  a just-in-time basis, are 'hardened' before a release (without that being a team activity), and **those branches are deleted** some time after release. Alternatively, there
-  may also be no release branches if the team is [releasing from Trunk](/release-from-trunk/), and choosing a "fix
-  forward" strategy for bug fixes. Releasing from trunk is also for high-throughput teams, too.
+- 의도한 릴리스 주기에 따라, 적시에 트렁크에서 분기되는 [릴리스 브랜치](/branch-for-release/)가 있을 수 있으며, 이는 릴리스 전에 '강화'되고(팀 활동 없이), **해당 브랜치들은 릴리스 후 언젠가 삭제됩니다**. 또는 팀이 [트렁크에서 릴리스](/release-from-trunk/)하고 버그 수정을 위해 "수정 후 진행" 전략을 선택하는 경우 릴리스 브랜치가 전혀 없을 수도 있습니다. 트렁크에서 릴리스하는 것은 고처리량 팀에도 적합합니다.
 
-- Teams should become adept with the related [branch by abstraction](/branch-by-abstraction/) technique for longer
-  to achieve changes, and use [feature flags](/feature-flags/) in day to day development to allow for hedging on
-  the order of releases (and other good things - see [concurrent development of consecutive releases](/concurrent-development-of-consecutive-releases/))
+- 팀은 더 긴 기간에 걸친 변경사항을 달성하기 위해 관련된 [추상화를 통한 브랜치](/branch-by-abstraction/) 기법에 능숙해져야 하며, 일상적인 개발에서 [기능 플래그](/feature-flags/)를 사용하여 릴리스 순서에 대한 헤징을 허용해야 합니다(그리고 다른 좋은 점들도 - [연속 릴리스의 동시 개발](/concurrent-development-of-consecutive-releases/) 참조)
 
-- If you have more than a couple of developers on the project, you are going to need to hook up a
-  [build server](/continuous-integration/) to verify that their commits have **not broken the build**
-  after they land in the trunk, and also when they are ready to be merged back into the trunk from a
-  short-lived feature branch.
+- 프로젝트에 두 명 이상의 개발자가 있다면, 커밋이 트렁크에 반영된 후와 단기간 기능 브랜치에서 트렁크로 병합될 준비가 되었을 때 **빌드가 깨지지 않았는지** 확인하기 위해 [빌드 서버](/continuous-integration/)를 연결해야 합니다.
 
-- Development teams can casually flex up or down in size (in the trunk) without affecting throughput or quality.
-  Proof? [Google does Trunk-Based Development](/game-changers/index.html#google-revealing-their-monorepo-trunk-2016) and
-  have **35000 developers and QA automators** in that single [monorepo](/monorepos/) trunk, that in their case can
-  [expand or contract](/expanding-contracting-monorepos/) to suit the developer in question.
+- 개발 팀은 처리량이나 품질에 영향을 주지 않고 (트렁크에서) 팀 규모를 자유롭게 늘리거나 줄일 수 있습니다.
+  증거가 필요하신가요? [구글은 트렁크 기반 개발을 합니다](/game-changers/index.html#google-revealing-their-monorepo-trunk-2016)그리고 단일 [모노레포](/monorepos/) 트렁크에 **35,000명의 개발자와 QA 자동화 담당자**가 있으며, 구글의 경우 해당 개발자에게 맞게 [확장하거나 축소](/expanding-contracting-monorepos/)할 수 있습니다.
 
-- People who practice the [GitHub-flow branching model](/alternative-branching-models/index.html#modern-claimed-high-throughput-branching-models) will feel
-  that this is quite similar, but there is one small difference around where to release from.
+- [GitHub-flow 브랜치 모델](/alternative-branching-models/index.html#modern-claimed-high-throughput-branching-models)을 실천하는 사람들은 이것이 매우 유사하다고 느낄 것이지만, 어디서 릴리스할지에 대한 작은 차이가 하나 있습니다.
 
-- People who practice the Gitflow branching model will find this **very different**, as will many developers used to
-  the popular ClearCase, Subversion, Perforce, StarTeam, VCS [branching models of the past](/alternative-branching-models/index.html#legacy-branching-models).
+- Gitflow 브랜치 모델을 실천하는 사람들은 이것을 **매우 다르다**고 느낄 것이며, 인기 있는 ClearCase, Subversion, Perforce, StarTeam, VCS [과거의 브랜치 모델](/alternative-branching-models/index.html#legacy-branching-models)에 익숙한 많은 개발자들도 마찬가지입니다.
 
-- [Many publications](/publications/) promote Trunk-Based Development as we describe it here. Those include the best-selling 'Continuous Delivery' and 'DevOps Handbook'. This should not even be controversial anymore!
+- [많은 출판물](/publications/)에서 여기서 설명하는 트렁크 기반 개발을 추진하고 있습니다. 여기에는 베스트셀러인 'Continuous Delivery'와 'DevOps Handbook'이 포함됩니다. 이것은 더 이상 논란거리조차 되어서는 안 됩니다!
 
-## History
+## 역사
 
-Trunk-Based Development is not a new branching model. The word 'trunk' is referent to the concept of a growing tree,
-where the fattest and longest span is the trunk, not the branches that radiate from it and are of more limited length.
+트렁크 기반 개발은 새로운 브랜치 모델이 아닙니다. '트렁크'라는 단어는 성장하는 나무의 개념을 참조한 것으로,
+가장 굵고 긴 부분이 트렁크이며, 트렁크에서 뻗어나가는 가지들은 더 제한된 길이를 가집니다.
 
-It has been a lesser known branching model of choice since the mid-nineties and considered tactically since the eighties.
-The largest of development organizations, like Google (as mentioned) and Facebook practice it at scale.
+이것은 90년대 중반부터 덜 알려진 선택의 브랜치 모델이었고, 80년대부터 전술적으로 고려되었습니다.
+구글(앞서 언급한 바와 같이)과 페이스북 같은 가장 큰 개발 조직들이 이를 대규모로 실천하고 있습니다.
 
-Over 30 years different [advances to source-control technologies and related tools/techniques](/game-changers/) have made
-Trunk-Based Development more (and occasionally less) prevalent, but it has been a branching model that many have stuck
-with through the years.
+30년 넘게 다양한 [소스 제어 기술과 관련 도구/기법의 발전](/game-changers/)이 트렁크 기반 개발을
+더욱 (때로는 덜) 널리 퍼뜨렸지만, 이것은 많은 사람들이 수년간 고수해온 브랜치 모델입니다.
 
-## This site
+## 이 사이트
 
-This site attempts to collect all the related facts, rationale and techniques for Trunk-Based Development together
-in one place, complete with twenty-five diagrams to help explain things. All without using TBD as an acronym
-even ~~once~~ twice.
+이 사이트는 트렁크 기반 개발과 관련된 모든 사실, 근거 및 기법을 한 곳에 모으려고 시도하며,
+상황을 설명하는 데 도움이 되는 25개의 다이어그램을 포함하고 있습니다. TBD를 약어로
+~~한 번~~도 두 번 사용하지 않고 말입니다.

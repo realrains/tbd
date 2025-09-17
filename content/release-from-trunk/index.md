@@ -1,34 +1,28 @@
 ---
 date: 2016-05-06T19:56:50+01:00
-title: Release from trunk
+title: 트럽크에서 릴리스
 weight: 56
 ---
 
-Teams with a very high release cadence do not need (and cannot use) release branches at all. They have to release from
-the trunk.
+매우 높은 릴리스 주기를 가진 팀들은 릴리스 브랜치가 전혀 필요하지 않으며(그리고 사용할 수도 없습니다). 그들은 트럭크에서 릴리스해야 합니다.
 
 ![](release_from_trunk.png)
 ([key](/key/))
 
-It is most likely that such teams do not use a Dewey-decimal release numbering scheme, and instead have something
-referent to the commit number or date and time.  They probably also choose to roll forward and fix the bug on the
-trunk as if it were a feature, albeit as quickly as possible.
+이런 팀들은 듀이 십진법 릴리스 번호 체계를 사용하지 않고, 대신 커밋 번호나 날짜와 시간을 참조하는 무언가를 사용할 가능성이 높습니다. 또한 가능한 한 빨리 버그를 마치 기능인 것처럼 트럭크에서 롤포워드하여 수정하는 것을 선택할 것입니다.
 
-Here's what stylized commits look like:
+양식화된 커밋은 다음과 같습니다:
 
 ![](release_from_trunk2.png)
 ([key](/key/))
 
-No slow down around a release and bug fixes inline.
+릴리스 주변에서 속도가 늦어지지 않고 버그 수정이 인라인으로 이루어집니다.
 
-Teams with one release a day (or less) **might** still make a branch, to cherry-pick the bug-fix to
-and release from:
+하루에 한 번 릴리스(또는 그보다 적은) 팀들은 버그 수정을 체리픽하고 릴리스하기 위해 여전히 브랜치를 만들 **수도** 있습니다:
 
 ![](release_from_trunk3.png)
 ([key](/key/))
 
-{{< note title="Branches can be made retroactively" >}}
-Newbies to source-control systems often forget that you don't have to make a branch because you think you might need
-it in the future. For any source-control technology made today, you can choose the revision in the past to branch
-from. The outcome is exactly the same as if you had made it at the time.
+{{< note title="브랜치는 소급적으로 만들 수 있습니다" >}}
+소스 제어 시스템의 초보자들은 미래에 필요할 것 같다고 해서 브랜치를 만들 필요가 없다는 것을 종종 잊습니다. 오늘날 만들어진 모든 소스 제어 기술에서는 과거의 리비전을 선택하여 브랜치를 만들 수 있습니다. 결과는 그 당시에 만들었을 때와 정확히 동일합니다.
 {{< /note >}}

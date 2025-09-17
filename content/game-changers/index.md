@@ -1,50 +1,42 @@
 ---
 date: 2016-12-01T20:08:11+01:00
-title: Game Changers
+title: 게임 체인저
 weight: 121
 ---
 
-Since the early 80's a number of things have pushed best practices **towards** Trunk-Based Development, or **away** from it.
+80년대 초부터 여러 요소들이 모범 사례를 트렁크 기반 개발로 **밀어내거나** 또는 그로부터 **멀어지게** 했습니다.
 
-The language in use to describe such things has changed over time. Software Configuration Management (SCM) is used less
-today than Version Control Systems (VCS) is. A simpler still term - "Source Control" - seems to be used more recently,
-too.
+이러한 것들을 설명하는 데 사용되는 언어는 시간이 지남에 따라 변화했습니다. 소프트웨어 구성 관리(SCM)는 오늘날 버전 관리 시스템(VCS)보다 덜 사용됩니다. 더 간단한 용어인 "소스 제어"도 최근에 더 자주 사용되는 것 같습니다.
 
-Similarly, 'trunk' and 'branch', have not always been used as terms for controlled code lines that have a common
-ancestor, and are eminently (and repeatably) mergeable.
+마찬가지로 '트렁크'와 '브랜치'는 공통 조상을 가지고 있고 명백하게 (그리고 반복적으로) 병합 가능한 제어된 코드 라인의 용어로 항상 사용되어온 것은 아닙니다.
 
 ## Revision Control System - RCS (1982)
 
 ![](to_tbd1.png)
 
-RCS was a simple but 'early days' version control technology, by Walter F. Tichy.
+RCS는 Walter F. Tichy가 만든 간단하지만 '초창기' 버전 관리 기술이었습니다.
 
-In Tichy's 1985 paper
-"RCS - A System for Version Control"{{< ext url="https://www.gnu.org/software/rcs/tichy-paper.pdf" >}}, a trunk
-focused mode of use is described as a "slender branch". In section 3.1. "When are branches needed?",
-he says that you step away from the trunk for four reasons:
+Tichy의 1985년 논문
+"RCS - A System for Version Control"{{< ext url="https://www.gnu.org/software/rcs/tichy-paper.pdf" >}}에서 트렁크 중심 사용 모드는 "가느다란 브랜치"로 설명됩니다. 3.1절 "언제 브랜치가 필요한가?"에서
+그는 네 가지 이유로 트렁크에서 벗어난다고 말합니다:
 
 <div style="padding-left: 40px"><span style="font-size: 120%">&ldquo;</span>
-A young revision tree is slender: It consists of only one branch, called the trunk.<br>
-As the tree ages, side branches may form. Branches are needed in the following 4 situations.<br>
-Temporary fixes, Distributed development and customer modifications, Parallel development, and Conflicting updates.
+젊은 수정 트리는 가느다랗다: 트렁크라고 불리는 하나의 브랜치로만 구성된다.<br>
+트리가 나이를 먹으면서 사이드 브랜치가 형성될 수 있다. 브랜치는 다음 4가지 상황에서 필요하다.<br>
+임시 수정, 분산 개발과 고객 수정, 병렬 개발, 그리고 충돌하는 업데이트.
 </div>
 
-Two of those, Tichy suggests, are temporary branches and would come back to the trunk at the earliest opportunity.
+Tichy는 이 중 두 가지는 임시 브랜치이며 가능한 한 빨리 트렁크로 돌아올 것이라고 제안합니다.
 
-Superficially, RCS allowed multi-branch parallel development, but some teams were very careful and stuck
-to a 'slender', or Trunk-Based Development mode of use.
+표면적으로 RCS는 다중 브랜치 병렬 개발을 허용했지만, 일부 팀들은 매우 조심스러워했고 '가느다란', 즉 트렁크 기반 개발 사용 모드를 고수했습니다.
 
-Note: Over time all version control systems would adopt this branch/merge language.
+참고: 시간이 지나면서 모든 버전 관리 시스템이 이러한 브랜치/병합 언어를 채택하게 되었습니다.
 
 ## Concurrent Versions System - CVS (1990)
 
 ![](to_tbd1.png)
 
-A handful of scripts created in 1986 by Dick Grune, were fashioned into an initial release of CVS{{< ext url="https://en.wikipedia.org/wiki/Concurrent_Versions_System" >}}
-in 1990. For the open source community, CVS was it until Subversion came along years later. The adoption of CVS in the
-young open source community spurred its adoption in the enterprise too. While many branching models were possible,
-merging was painful and Trunk-Based Development was the sensible choice. Indeed CVS popularized the "trunk" branch name, even if it didn't mandate it.  CVS's flaws were that it did not have atomic commits, its operation over the wire as a centralized client/server VCS was very chatty, and it had cumbersome CVS/ directories all over the checked out code.
+1986년 Dick Grune이 만든 몇 개의 스크립트들이 1990년 CVS{{< ext url="https://en.wikipedia.org/wiki/Concurrent_Versions_System" >}}의 초기 릴리스로 다듬어졌습니다. 오픈 소스 커뮤니티에서 CVS는 몇 년 후 Subversion이 나올 때까지 유일한 선택이었습니다. 젊은 오픈 소스 커뮤니티에서 CVS의 채택은 기업에서도 그 채택을 촉진했습니다. 많은 브랜치 모델이 가능했지만, 병합은 고통스러웠고 트렁크 기반 개발이 현명한 선택이었습니다. 실제로 CVS는 "트렁크" 브랜치 이름을 대중화했습니다. 비록 그것을 강제하지는 않았지만 말입니다. CVS의 결함은 원자적 커밋이 없었고, 중앙집중식 클라이언트/서버 VCS로서 네트워크를 통한 작업이 매우 수다스러웠으며, 체크아웃된 코드 전체에 번거로운 CVS/ 디렉토리가 있었다는 것입니다.
 
 ## Microsoft Secrets book (1995)
 
@@ -53,132 +45,82 @@ merging was painful and Trunk-Based Development was the sensible choice. Indeed 
 Microsoft Secrets: How the World's Most Powerful Software Company Creates Technology, Shapes Markets and Manages
 People (Michael Cusumano & Richard Selby, 1995){{< ext url="https://www.amazon.com/Microsoft-Secrets-Powerful-Software-Technology/dp/0684855313" >}}
 
-The book was translated into 14 languages, and a bestseller, and was about practices that solidified within Microsoft
-for a few years before.
+이 책은 14개 언어로 번역되었고 베스트셀러였으며, 몇 년 전 Microsoft 내에서 확고해진 관행들에 대한 내용이었습니다.
 
-There's a section in *Microsoft Secrets* dealing with Microsoft's per-developer workflow using Source Library Manager
-(SLM) on  a one-branch model (the book does not use the words trunk or branch). SLM (AKA "slime") - was an internal
-tool Microsoft used for source-control. The *daily* developer workflow with SLM was:
+*Microsoft Secrets*에는 Source Library Manager(SLM)를 사용한 Microsoft의 개발자별 워크플로우를 다루는 섹션이 있습니다. 이는 단일 브랜치 모델에 관한 것입니다(이 책은 트렁크나 브랜치라는 단어를 사용하지 않습니다). SLM(일명 "slime")은 Microsoft가 소스 제어를 위해 사용한 내부 도구였습니다. SLM을 사용한 *일일* 개발자 워크플로우는 다음과 같았습니다:
 
-1. checkout (update/pull/sync or checkout afresh)
-2. implement feature
-3. build
-4. test the feature
-5. sync (update/pull)
-6. merge
-7. build
-8. test the feature
-9. smoke tests
-10. check in (commit/push)
-11. makes a daily build from HEAD of the shared main branch
+1. 체크아웃 (업데이트/풀/동기화 또는 새로 체크아웃)
+2. 기능 구현
+3. 빌드
+4. 기능 테스트
+5. 동기화 (업데이트/풀)
+6. 병합
+7. 빌드
+8. 기능 테스트
+9. 스모크 테스트
+10. 체크인 (커밋/푸시)
+11. 공유 메인 브랜치의 HEAD에서 일일 빌드 생성
 
-The authors note in the book, that #10 is not always an everyday thing. And the last step, #11, is not per developer, it is
-for the designated "buildmeister" within the team, and manual. This workflow was initially pioneered in the Excel group,
-and then Word, and then Windows NT, and the timespan for this way of working was from around 1989 through 1995 when the
-interviews completed and the book published.
+저자들은 책에서 #10이 항상 매일 하는 일은 아니라고 언급합니다. 그리고 마지막 단계인 #11은 개발자별이 아니라 팀 내 지정된 "빌드마이스터"를 위한 것이며 수동입니다. 이 워크플로우는 처음에 Excel 그룹에서 개척되었고, 그 다음 Word, 그리고 Windows NT에서 사용되었으며, 이러한 작업 방식의 기간은 1989년경부터 인터뷰가 완료되고 책이 출간된 1995년까지였습니다.
 
-The book also briefly mentions Test Case Manager (TCM) and "Microsoft Test". These were tools for helping developers
-manage and record/edit/playback application tests at their workstations. It is not clear if all SLM-using teams
-also used these, but the Excel team did (as they maintained the former at least).
+이 책은 또한 Test Case Manager(TCM)와 "Microsoft Test"를 간략히 언급합니다. 이들은 개발자들이 자신의 워크스테이션에서 애플리케이션 테스트를 관리하고 기록/편집/재생하는 것을 돕는 도구들이었습니다. SLM을 사용하는 모든 팀이 이것들도 사용했는지는 명확하지 않지만, Excel 팀은 사용했습니다(적어도 전자는 유지했습니다).
 
-These are clearly practices to support teams working in a trunk model.
+이들은 명백히 트렁크 모델에서 작업하는 팀을 지원하는 관행들입니다.
 
-Notes:
+참고:
 
-1. Steve McConnell's Rapid Development (1996) also reinforces #11 - make a daily build.
+1. Steve McConnell의 Rapid Development (1996)도 #11 - 일일 빌드 만들기를 강화합니다.
 
-2. In 2000, ex Microsoftee and early blogger Joel Spolsky would extol the virtues of #11 in his famous
-"The Joel Test"{{< ext url="https://www.joelonsoftware.com/2000/08/09/the-joel-test-12-steps-to-better-code" >}} posting.
+2. 2000년, 전 Microsoft 직원이자 초기 블로거인 Joel Spolsky는 그의 유명한
+"The Joel Test"{{< ext url="https://www.joelonsoftware.com/2000/08/09/the-joel-test-12-steps-to-better-code" >}} 포스팅에서 #11의 장점을 극찬했습니다.
 
 ## NetScape's Tinderbox (1997)
 
 ![](to_tbd1.png)
 
-NetScape (now Mozilla) had a service that compiled and tested bits and pieces of their open-source offerings together. That service was
-Tinderbox and it debuted for the public to see in 1997. Their source organization was single-branch in the trunk style
-managed by CVS, and allowed individual developers to checkout and keep abreast of only the pieces they wanted/needed to. Tinderbox
-was the safety net that ensured everything was correct across all the whole trunk. It ran until it wouldn't scale anymore
-in 2014{{< ext url="http://oduinn.com/blog/2014/06/04/farewell-to-tinderbox/" >}}.
+NetScape(현재 Mozilla)는 그들의 오픈 소스 제품들의 조각들을 함께 컴파일하고 테스트하는 서비스를 가지고 있었습니다. 그 서비스가 Tinderbox였고 1997년 대중에게 공개되었습니다. 그들의 소스 조직은 CVS로 관리되는 트렁크 스타일의 단일 브랜치였으며, 개별 개발자들이 원하거나 필요한 부분만 체크아웃하고 따라갈 수 있게 했습니다. Tinderbox는 전체 트렁크에서 모든 것이 올바른지 확인하는 안전망이었습니다. 이는 2014년 더 이상 확장할 수 없을 때까지 실행되었습니다{{< ext url="http://oduinn.com/blog/2014/06/04/farewell-to-tinderbox/" >}}.
 
 ## Perforce and ClearCase (1998)
 
 ![](away_from_tbd3.png)
 
-Perforce and ClearCase bit into the corporate VCS market significantly. Both, as technologies, were
-open to any branching model and implementing teams chose differently. In the end, though, people's newfound willingness
-to experiment with multiple parallel active branches won out, and we had some dark years generally for Trunk-Based
-Development ahead, even if branch names sometimes included 'trunk'. Both Perforce and ClearCase has decent merge
-tracking, but Perforce was much faster on the wire.
+Perforce와 ClearCase는 기업 VCS 시장에 크게 진출했습니다. 두 기술 모두 어떤 브랜치 모델에도 열려 있었고 구현 팀들은 다르게 선택했습니다. 결국, 여러 병렬 활성 브랜치를 실험하려는 사람들의 새로운 의지가 승리했고, 브랜치 이름에 때때로 'trunk'가 포함되었음에도 불구하고 트렁크 기반 개발에 대해 일반적으로 암흑기가 앞에 놓여 있었습니다. Perforce와 ClearCase 모두 괜찮은 병합 추적 기능을 가지고 있었지만, Perforce가 네트워크에서 훨씬 빨랐습니다.
 
-Microsoft installed a custom build of Perforce called "Source Depot". It took over from SLM/Slime (mentioned above).
-We are not sure, but Microsoft may have embraced the possibility of multiple active branches (rather than
-Trunk-Based Development) back then within their Source Depot (SD) setup.
+Microsoft는 "Source Depot"이라고 불리는 Perforce의 커스텀 빌드를 설치했습니다. 이것은 SLM/Slime(위에서 언급)을 대체했습니다. 확실하지는 않지만, Microsoft는 당시 Source Depot(SD) 설정 내에서 (트렁크 기반 개발보다는) 여러 활성 브랜치의 가능성을 받아들였을 수 있습니다.
 
-By contrast, Google installed Perforce (see below) and embraced a Trunk-Based Development model with it from the outset.
-They rose to every scaling challenge with extra tooling around it, including more than a few actual inventions of
-technology and technique (see below).
+대조적으로, Google은 Perforce를 설치하고(아래 참조) 처음부터 트렁크 기반 개발 모델을 채택했습니다. 그들은 기술과 기법의 실제 발명을 포함하여 그 주변의 추가 도구로 모든 확장 과제에 대응했습니다(아래 참조).
 
 ### Perforce's High-Level SCM Best Practices white paper
 
-Laura Wingerd and Christopher Seiwald penned this widely read paper{{< ext url="https://www.perforce.com/sites/default/files/pdf/perforce-best-practices.pdf" >}}
- that was presented at an SCM conference in Brussels the same year.
+Laura Wingerd와 Christopher Seiwald는 같은 해 브뤼셀의 SCM 컨퍼런스에서 발표된 이 널리 읽힌 논문{{< ext url="https://www.perforce.com/sites/default/files/pdf/perforce-best-practices.pdf" >}}을 작성했습니다.
 
-The paper alternates between 'trunk' and 'mainline' language, but has many valuable nuggets in
-it that help set a foundation for the next ten years of version-control advances.
+이 논문은 'trunk'와 'mainline' 언어를 번갈아 사용하지만, 다음 10년간의 버전 제어 발전의 기초를 마련하는 데 도움이 되는 많은 귀중한 정보들을 담고 있습니다.
 
 ## Extreme Programming's Continuous Integration (1999)
 
 ![](to_tbd3.png)
 
-Kent Beck{{< ext url="https://en.wikipedia.org/wiki/Kent_Beck" >}} published "Extreme Programming Explained" in 1999.
-Picked out that, amongst a bunch of practices for the influential XP methodology, is "Continuous Integration"
-that Kent felt was "risk reducing".
+Kent Beck{{< ext url="https://en.wikipedia.org/wiki/Kent_Beck" >}}은 1999년 "Extreme Programming Explained"를 출간했습니다. 영향력 있는 XP 방법론의 여러 관행 중에서 Kent가 "위험 감소"라고 느꼈던 "지속적 통합"을 선별해냈습니다.
 
-He says "Integrate and build the system many times a day, every time a task is completed", and goes on to detail
-a reserved workstation, that a developer pair would sidle up at the appropriate moment to prove that their code
-contribution was integrateable, and therefore good for teammates to depend on at that moment. That last notification
-was often oral at that time "build passes, gang".
+그는 "시스템을 하루에 여러 번, 작업이 완료될 때마다 통합하고 빌드하라"고 말하며, 개발자 쌍이 적절한 순간에 다가가서 자신들의 코드 기여가 통합 가능하다는 것을 증명하고, 따라서 그 순간 팀원들이 의존할 수 있을 만큼 좋다는 것을 보여주는 예약된 워크스테이션에 대해 자세히 설명합니다. 그 마지막 알림은 종종 그 당시에는 구두로 "빌드 통과, 여러분"이었습니다.
 
-He calls out a requirement for "fast integration/build/test cycles". This is key. In fact, every pro Trunk-Based Development
-game changer listed in this page was facilitated by faster builds generally (versus a predecessor technique for the team
-in question). And, no, faster did not mean delete or comment out automated test execution in the build. Faster meant to reduce
-the elapsed time to "a few minutes" (Kent again).
+그는 "빠른 통합/빌드/테스트 사이클"의 요구사항을 언급합니다. 이것이 핵심입니다. 실제로, 이 페이지에 나열된 모든 트렁크 기반 개발 지지 게임 체인저들은 (해당 팀의 이전 기법과 비교하여) 일반적으로 더 빠른 빌드에 의해 촉진되었습니다. 그리고 아니, 더 빠르다는 것은 빌드에서 자동화된 테스트 실행을 삭제하거나 주석 처리하는 것을 의미하지 않았습니다. 더 빠르다는 것은 경과 시간을 "몇 분"으로 줄이는 것을 의미했습니다(Kent 다시).
 
-Kent had pioneered (with many industry luminary friends) in 1996 on the famous Chrysler Comprehensive Compensation System
-(C3) project. The C3 project used Smalltalk as its language, and OTI's ENVY was the version control tool used. It is
-important to note that today's CR-delimited text file systems are blunt instruments compared to the fine-grained
-directed graphs with fidelity down to class/method history of each of those. It was more like a multidimensional
-database with cross-cutting tags representing HEAD, or someone else's important combination of those three. It was
-omnipresent too - a decision made to move HEAD was instantly available without 'update' action to teammates.
+Kent는 1996년 유명한 Chrysler Comprehensive Compensation System(C3) 프로젝트에서 (많은 업계 거물 친구들과 함께) 개척했습니다. C3 프로젝트는 Smalltalk를 언어로 사용했고, OTI의 ENVY가 사용된 버전 제어 도구였습니다. 오늘날의 CR로 구분된 텍스트 파일 시스템들은 각각의 클래스/메서드 히스토리까지 충실도를 가진 세밀한 방향 그래프와 비교하면 둔한 도구라는 점을 주목하는 것이 중요합니다. 그것은 HEAD를 나타내는 교차 태그나 다른 사람의 중요한 세 가지 조합을 가진 다차원 데이터베이스와 더 비슷했습니다. 또한 편재했습니다 - HEAD를 이동하기로 한 결정은 팀원들에게 '업데이트' 작업 없이도 즉시 사용 가능했습니다.
 
 ## Continuous Integration paper on MartinFowler.com (2000)
 
 ![](to_tbd3.png)
 
-Martin Fowler and Matt Foemmel{{< ext url="http://blog.foemmel.com" >}} wrote an influential article "Continuous
-Integration" in 2000{{< ext url="https://www.martinfowler.com/articles/originalContinuousIntegration.html" >}},
-calling out this one part of XP. Martin greatly updated it in 2006
-{{< ext url="https://www.martinfowler.com/articles/continuousIntegration.html" >}}.
+Martin Fowler와 Matt Foemmel{{< ext url="http://blog.foemmel.com" >}}은 2000년 XP의 이 한 부분을 다룬 영향력 있는 기사 "지속적 통합"{{< ext url="https://www.martinfowler.com/articles/originalContinuousIntegration.html" >}}을 작성했습니다. Martin은 2006년에 이를 크게 업데이트했습니다{{< ext url="https://www.martinfowler.com/articles/continuousIntegration.html" >}}.
 
 ## ThoughtWorks' Cruise Control (2001)
 
 ![](to_tbd3.png)
 
-Martin's ThoughtWorks colleagues (Alden Almagro{{< ext url="http://aldenalmagro.com/resume.html" >}},
-Paul Julius{{< ext url="http://www.pauljulius.com" >}},
-Jason Yip{{< ext url="http://jchyip.blogspot.com" >}}) went on to build the then-dominant
-"Cruise Control"{{< ext url="http://cruisecontrol.sourceforge.net" >}} starting in early 2001 (for CVS, StarTeam). This was a
-groundbreaking technology and very accessible to companies wanting a machine to fully verify checkins. ThoughtWorks
-already had success the year before with the same server design on a client project, and CruiseControl was the
-rewrite (from scratch) in order to make it open source. CruiseControl was quite successful in the enterprise and was
-and easy decision after teams had read the Continuous Integration paper above.
+Martin의 ThoughtWorks 동료들(Alden Almagro{{< ext url="http://aldenalmagro.com/resume.html" >}}, Paul Julius{{< ext url="http://www.pauljulius.com" >}}, Jason Yip{{< ext url="http://jchyip.blogspot.com" >}})은 2001년 초부터 당시 지배적이었던 "Cruise Control"{{< ext url="http://cruisecontrol.sourceforge.net" >}}을 구축해 나갔습니다(CVS, StarTeam용). 이것은 획기적인 기술이었고 체크인을 완전히 검증하는 머신을 원하는 회사들에게 매우 접근 가능했습니다. ThoughtWorks는 이미 전년도에 클라이언트 프로젝트에서 동일한 서버 디자인으로 성공을 거두었고, CruiseControl은 오픈 소스로 만들기 위해 처음부터 다시 작성한 것이었습니다. CruiseControl은 기업에서 꽤 성공적이었고 팀들이 위의 지속적 통합 논문을 읽은 후 쉬운 결정이었습니다.
 
-Early CI servers, including CruiseControl used to have a "quiet period" to make sure they had received every last
-element of an intended commit. To facilitate that, only one pair of developers was allowed to checkin at a time. With
-CVS the other developers in the team could only do their "cvs up" when CruiseControl had given the green light,
-automating that "build passes, gang" oral notification above. A particular non-functional feature to note for
-CruiseControl was that it stored its 'pipeline' configuration in source-control. In fact, that was alongside the
-project's source and build file - developers could tweak CI configuration in a commit.
+CruiseControl을 포함한 초기 CI 서버들은 의도된 커밋의 모든 마지막 요소를 받았는지 확인하기 위해 "조용한 기간"을 가지곤 했습니다. 이를 용이하게 하기 위해, 한 번에 한 쌍의 개발자만 체크인이 허용되었습니다. CVS에서 팀의 다른 개발자들은 CruiseControl이 초록불을 켜줬을 때만 "cvs up"을 할 수 있었고, 이는 위의 "빌드 통과, 여러분" 구두 알림을 자동화한 것이었습니다. CruiseControl에서 주목할 만한 특별한 비기능적 특징은 '파이프라인' 설정을 소스 제어에 저장했다는 것입니다. 실제로, 그것은 프로젝트의 소스와 빌드 파일과 함께 있었습니다 - 개발자들이 커밋에서 CI 설정을 조정할 수 있었습니다.
 
 ## Apache's Gump
 

@@ -1,41 +1,43 @@
-Source for https://trunkbaseddevelopment.com
+https://kr.trunkbaseddevelopment.com 의 소스
 
-# Running locally
+# 로컬에서 실행하기
 
 
-First: Install [hugo](https://gohugo.io/) for yourself
+먼저: [hugo](https://gohugo.io/)를 설치하세요
 
-Next: Clone this repo, and cd into the 'tbd' dir in question
+다음: 이 저장소를 클론하고, 해당 'tbd' 디렉토리로 이동하세요
 
-Next: Launch Hugo, like so:
+다음: 다음과 같이 Hugo를 실행하세요:
 
 ```
 hugo server
 ```
 
-Next: Take a look on [localhost:1313](http://localhost:1313)
+다음: [localhost:1313](http://localhost:1313)에서 확인하세요
 
-Then edit away ... Hugo hot-reloads pages.
+그리고 편집하세요 ... Hugo는 페이지를 핫 리로드합니다.
 
 
-# Contribution rules
+# 기여 규칙
 
-1. Contribute if you have something to add to the site.
-2. Keep the message multi-level (beginner, intermediate, advanced).
-3. Understand that some people are diametrically opposed to this, and if you're to convince them at all, it will be very carefully.
-4. No inflamed language, please.
-5. Abide by [the golden rule](https://en.wikipedia.org/wiki/Golden_Rule) and generally write according to the 'High Esteem' value.
-6. Links to Blog entries, tweets (etc) should go in a collapsed refs section without forward links inline. Stick to chronological order, per section.
-7. Links to mainstream books, and Gartner-style reports, inline. Use affiliate codes that contribute to the original authors, if applicable.
-8. Avoid H1 tags (single hash/pound '#') as the hugo theme doesn't do the right thing with them
-9. Be careful with the dates in the front matter of the markdown sources. We're contriving them presently, as they guide <prev/next> article navigation
-10. Don't shorten to TBD beyond the single use we already have.
-11. Repo and Deps should be expanded to their long form
+1. 사이트에 추가할 내용이 있으면 기여하세요.
+2. 메시지를 다중 레벨(초급, 중급, 고급)로 유지하세요.
+3. 일부 사람들이 이에 정면으로 반대한다는 것을 이해하고, 설득하려면 매우 신중하게 해야 합니다.
+4. 선동적인 언어는 사용하지 마세요.
+5. [황금률](https://en.wikipedia.org/wiki/Golden_Rule)을 준수하고 일반적으로 '높은 존중' 가치에 따라 작성하세요.
+6. 블로그 항목, 트윗 등에 대한 링크는 인라인 전진 링크 없이 접힌 참조 섹션에 넣어야 합니다. 섹션별로 시간순을 유지하세요.
+7. 주류 도서 및 Gartner 스타일 보고서에 대한 링크는 인라인으로. 해당하는 경우 원저자에게 기여하는 제휴 코드를 사용하세요.
+8. hugo 테마가 올바르게 처리하지 않으므로 H1 태그(단일 해시/파운드 '#')를 피하세요
+9. 마크다운 소스의 front matter에 있는 날짜에 주의하세요. 현재 이를 인위적으로 만들고 있으며, 이는 <이전/다음> 기사 탐색을 안내합니다
+10. 이미 가지고 있는 단일 사용을 넘어서 TBD로 줄이지 마세요.
+11. Repo와 Deps는 긴 형태로 확장해야 합니다
 
-# How to contribute?
+# 어떻게 기여하나요?
 
-Pull-Requests, of course, if you're not a committer.
+커미터가 아니라면 물론 풀 리퀘스트로.
 
-English contributions (expansions of the material) to the `master` branch
+영어 기여(자료 확장)는 `master` 브랜치에
 
-Chinese translations to the `cn` or [`tw`](https://tw.trunkbaseddevelopment.com/) branch. - should always reflect the English content, so we can use merge tracking keep the two in step.
+중국어 번역은 `cn` 또는 [`tw`](https://tw.trunkbaseddevelopment.com/) 브랜치에 - 항상 영어 내용을 반영해야 하므로 병합 추적을 사용하여 둘을 동기화할 수 있습니다.
+
+한국어 번역은 `kr` 브랜치에 - 영어 내용을 반영해야 하므로 병합 추적을 사용하여 동기화할 수 있습니다.

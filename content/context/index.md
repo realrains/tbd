@@ -1,58 +1,44 @@
 ---
 date: 2015-01-05T09:42:02+05:00
-title: Context
+title: 배경
 weight: 5
 ---
 
-A development team wanting to go ahead with Trunk-Based Development have prerequisite achievements. Once the team has 
-done a few commits in the correct style, other things are now facilitated. We can show this as a layer cake:
+트럽크 기반 개발을 진행하려는 개발팀에게는 전제조건이 되는 성취가 필요합니다. 팀이 올바른 스타일로 몇 번의 커밋을 완료하면, 다른 것들이 이제 수월해집니다. 이를 레이어 케이크로 보여줄 수 있습니다:
 
 ![](layer_cake.png)
 
-DevOps is encompassing too. At the very least, the expansion of development best practices into operations heartlands.
+DevOps도 포괄적입니다. 최소한 개발 모범 사례를 운영 영역으로 확장하는 것입니다.
 
-## Trunk-Based Development prerequisites
+## 트럽크 기반 개발 전제조건
 
-(layers below it)
+(아래 레이어들)
 
-### Solid Development Infrastructure
+### 견고한 개발 인프라
 
-Installation of your VCS technology is part of a foundational development infrastructure that includes developer 
-workstations or laptops that are appropriate for build testing and running of the application or service being made.
-Developers running the application only need it to be functionally viable. It doesn't have to match the performance
-of the expected production environment, and it is OK for it to be non-functionally different in other ways too.
+VCS 기술 설치는 개발 중인 애플리케이션이나 서비스의 빌드 테스팅과 실행에 적합한 개발자 워크스테이션이나 노트북을 포함하는 기초적인 개발 인프라의 일부입니다.
+개발자가 애플리케이션을 실행할 때는 기능적으로만 동작하면 됩니다. 예상되는 프로덕션 환경의 성능과 일치할 필요는 없으며, 다른 방식으로 비기능적인 차이가 있어도 괜찮습니다.
 
-In the modern DevOps era, this probably means Infrastructure as Code. 
+현대 DevOps 시대에 이는 아마도 Infrastructure as Code를 의미할 것입니다. 
 
-## Trunk-Based Development facilitates
+## 트럽크 기반 개발이 촉진하는 것
 
-(layers above it)
+(위 레이어들)
 
-### Continuous Integration
+### 지속적 통합
 
-[Continuous Integration](/continuous-integration/) (CI) has been in practice since the
-mid-nineties in its modern incarnation (integrating to a shared code line frequently and 
-testing that).
+[지속적 통합](/continuous-integration/) (CI)은 현대적 형태(공유 코드 라인에 자주 통합하고 이를 테스트하는 것)로 90년대 중반부터 실천되어 왔습니다.
 
-Importantly, the reader should understand that there is a large overlap between Trunk-Based Development and 
-Continuous Integration, as defined by its definers and documenters. Whereas Trunk-Based Development focuses on a
-pure source-control workflow and an individual contributor's obligations to that, Continuous Integration focuses 
-equally on that and the need to have machines issue early warnings on breakages and incompatibilities.
+중요한 것은 독자가 트럽크 기반 개발과 지속적 통합 사이에 큰 중복이 있다는 것을 이해해야 한다는 점입니다. 이는 이들을 정의하고 문서화한 사람들에 의해 정의된 대로입니다. 트럽크 기반 개발이 순수한 소스 제어 워크플로우와 이에 대한 개별 기여자의 의무에 초점을 맞추는 반면, 지속적 통합은 이것과 머신이 손상과 비호환성에 대해 조기 경고를 발행해야 할 필요성에 동등하게 초점을 맞춥니다.
 
-### Continuous Delivery
+### 지속적 전달
 
-[Continuous Delivery](/continuous-delivery/) (CD) is a layer on top of that, has been practiced since the mid-2000's, and 
-documented in Jez Humble and Dave Farley's book of the same name in 2010.  This site gives a 5% summary of the 
-practice. The reader should dive into the Book and associated site, without delay.
+[지속적 전달](/continuous-delivery/) (CD)은 그 위의 레이어로, 2000년대 중반부터 실천되어 왔으며 2010년 Jez Humble과 Dave Farley의 동명 서적에서 문서화되었습니다. 이 사이트는 해당 실천 방법의 5% 요약을 제공합니다. 독자는 지체 없이 그 책과 관련 사이트를 깊이 살펴봐야 합니다.
 
-### Lean Experiments
+### 린 실험
 
-With CD locked in, continual improvement experiments can happen with a focus on time through "the machine" that is your 
-development and delivery operation. The experiments should draw off the field of science that is "Lean" so that the 
-impact of each experiment can be measured against predictions and decisions made appropriately following it.
+CD가 확립되면, 개발 및 전달 운영이라는 "머신"을 통과하는 시간에 초점을 맞춘 지속적인 개선 실험이 가능해집니다. 실험은 "린(Lean)" 과학 분야에서 도출되어야 하므로 각 실험의 영향을 예측과 비교하여 측정하고 그에 따라 적절한 의사결정을 내릴 수 있습니다.
 
-Lean Experiments can happen in any development team on any project but work **best** on foundations that 
-are solid. Specifically, the solid foundations of Trunk-Based Development, CI, and CD. 
+린 실험은 어떤 개발팀에서든 어떤 프로젝트에서든 일어날 수 있지만 견고한 기반 위에서 **가장 잘** 작동합니다. 구체적으로는 트럽크 기반 개발, CI, CD의 견고한 기반에서입니다.
 
-This site does not touch on Lean Experiments beyond this section, but the reader should strive to understand that field
-of science when the lower layers of the stylized cake are solid.
+이 사이트는 이 섹션을 넘어서 린 실험을 다루지 않지만, 독자는 양식화된 케이크의 하위 레이어들이 견고할 때 그 과학 분야를 이해하려고 노력해야 합니다.

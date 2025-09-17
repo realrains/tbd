@@ -1,49 +1,33 @@
 ---
 date: 2016-06-02T20:10:46+01:00
-title: Committing straight to the trunk	
+title: 트럽크에 직접 커밋
 weight: 62
 ---
 
-Some teams will choose to commit/push straight to the trunk. Most likely it is because they are a small team with each
-team member knowing what the others are up to. **Their build is probably fast and relatively exhaustive**, and they 
-may well seldom experience a build breakage. If the build does break (post integration into trunk/main) then they most likely 'revert' the 
-commit straight away, possibly locking the trunk for a short period of time while that is performed. If the team is 
-really small (say three or four), in which case the team might allow someone to fix the build quickly and commit that 
-in order to get the build green again.
+일부 팀은 트럼크에 직접 커밋/푸시하는 방식을 선택합니다. 대개는 소규모 팀으로 각 팀원이 다른 팀원들이 무엇을 하고 있는지 알고 있기 때문입니다. **그들의 빌드는 아마도 빠르고 상대적으로 포괄적**이며, 빌드가 깨지는 경우를 거의 경험하지 않을 것입니다. 빌드가 깨진다면 (트럼크/메인에 통합된 후) 가장 가능성이 높은 것은 커밋을 즉시 'revert'하는 것이며, 이 작업을 수행하는 동안 짧은 시간 동안 트럼크를 잠글 수도 있습니다. 팀이 정말 작다면 (예: 3~4명) 누군가가 빌드를 빠르게 수정하고 커밋하여 빌드를 다시 녹색으로 만드는 것을 허용할 수도 있습니다.
 
-In the 2000's many Trunk-Based Development teams might have numbered up to 100 committers. They may have been extremely 
-rapid with their `reverts` (lock trunk, revert, kick off the CI daemon again, unlock trunk if green again). If there was no build-automation server, they would 
-have performed check-in activities that 1997's C3 team{{< ext url="https://en.wikipedia.org/wiki/Chrysler_Comprehensive_Compensation_System" >}} 
-would have recognized, because they wanted that human 
-assurance that gated check-ins are all that is needed to keep the build green. Namely, developers holding an 
-"I/we are checking in now, nobody else should be". They run the full build after bringing their checkout up to date 
-and commit/push if green. Indeed that ceremony is a key part of the [Continuous Integration](/continuous-integration/) advances 
-and is now part of Agile generally, and Extreme Programming in particular. These days teams doing this practice are likely 
-to be much smaller (say less than 16) because of the advent of alternatives (see below). That said, there are still some large teams 
-working this way.
+2000년대에 많은 트럼크 기반 개발 팀들은 최대 100명의 커미터를 가지고 있었을 수도 있습니다. 그들은 `revert`에 매우 빨랐을 수도 있습니다 (트럼크 잠금, revert, CI 데몬 다시 시작, 다시 녹색이면 트럼크 잠금 해제). 빌드 자동화 서버가 없었다면, 1997년의 C3 팀{{< ext url="https://en.wikipedia.org/wiki/Chrysler_Comprehensive_Compensation_System" >}}이 인정할 만한 체크인 활동을 수행했을 것입니다. 왜냐하면 그들은 빌드를 녹색으로 유지하는 데 필요한 것은 게이트된 체크인뿐이라는 인간의 확신을 원했기 때문입니다. 즉, 개발자들이 "지금 우리가 체크인하고 있으니, 다른 사람은 하지 말아야 한다"는 방식을 취했습니다. 그들은 체크아웃을 최신 상태로 가져온 후 전체 빌드를 실행하고 녹색이면 커밋/푸시합니다. 실제로 이 의식은 [지속적 통합](/continuous-integration/) 발전의 핵심 부분이며 현재는 일반적으로 애자일, 특히 익스트림 프로그래밍의 일부입니다. 요즘 이 관행을 하는 팀들은 대안의 출현으로 인해 훨씬 작을 가능성이 높습니다 (예: 16명 미만) (아래 참조). 그렇긴 하지만, 여전히 이런 방식으로 작업하는 대규모 팀들이 있습니다.
 
 # Benefits
 
-It is easier to objectively verify the correctness of your commits yourself (optimally with a pair-programming partner), then commit/push at moments of convenience. That is, easier than pushing into a code-review system for approval from a teammates that risks being interruptive to their workflow. Indeed there is a greater likelihood that this this style or working becomes a flow of small commits into the trunk, with each of those being an incremental step forward, and perfectly able to go-live itself while the larger story/card remains incomplete.
+자신의 커밋 정확성을 객관적으로 검증하고 (최적으로는 페어 프로그래밍 파트너와 함께) 편리한 순간에 커밋/푸시하는 것이 더 쉽습니다. 즉, 팀원들의 워크플로우를 방해할 위험이 있는 코드 리뷰 시스템에 승인을 받기 위해 푸시하는 것보다 쉽습니다. 실제로 이러한 작업 스타일이 트럼크로의 작은 커밋들의 흐름이 될 가능성이 더 높으며, 각 커밋은 점진적인 전진 단계로서 더 큰 스토리/카드가 완성되지 않은 상태에서도 완벽히 라이브로 배포될 수 있습니다.
 
 # Challenges
 
-Committing (and pushing) straight to the trunk has a challenge. Principally, someone could commit/push code that breaks the build, and the server(s) setup to guard Continuous Integration don't catch that for some time after the commit is available for teammates to pull/sync to their dev-workstation for unrelated work.
+트럼크에 직접 커밋(그리고 푸시)하는 것은 도전 과제가 있습니다. 주로, 누군가가 빌드를 깨뜨리는 코드를 커밋/푸시할 수 있고, 지속적 통합을 보호하기 위해 설정된 서버가 팀원들이 관련 없는 작업을 위해 개발 워크스테이션으로 pull/sync할 수 있게 된 후 한참 후에야 이를 감지할 수 있다는 것입니다.
 
-Risk mitigation is **everyone** running the full build (the same build the CI demon would do) before the commit/push, and only pushing to 
-trunk if that passes. **This is an essential integration activity**. This is the habit of the XP teams from the end of the 90's, and there's 
-no reason any team would dispense with that in the years since. Indeed, it is valuable for ALL branching models.
+위험 완화 방법은 **모든 사람**이 커밋/푸시 전에 전체 빌드(CI 데몬이 하는 것과 동일한 빌드)를 실행하고, 통과할 때만 트럼크에 푸시하는 것입니다. **이것은 필수적인 통합 활동입니다**. 이것은 90년대 말부터 XP 팀들의 습관이었으며, 그 이후 몇 년 동안 어떤 팀도 이를 포기할 이유가 없습니다. 실제로 이는 모든 브랜칭 모델에 가치가 있습니다.
 
-If this is locked in as a team requirement, your new challenge is to keep the full build fast. Fast is say one minute, and slow is ten or above. Compile and pure unit tests (no threads, sockets, file IO) is where good builds focus their development effort. Any following "integration test" build steps that use threads, listen on sockets, or do significant file IO should be minimized as far as possible without reducing meaningful coverage. The best trick for that is changing some integration tests into pure unit tests, which isn't always easy.
+이것이 팀 요구사항으로 고정되면, 새로운 도전은 전체 빌드를 빠르게 유지하는 것입니다. 빠른 것은 1분 정도이고, 느린 것은 10분 이상입니다. 컴파일과 순수 단위 테스트(스레드, 소켓, 파일 IO 없음)는 좋은 빌드가 개발 노력을 집중하는 곳입니다. 스레드를 사용하거나, 소켓을 리스닝하거나, 상당한 파일 IO를 수행하는 후속 "통합 테스트" 빌드 단계는 의미 있는 커버리지를 줄이지 않으면서 가능한 한 최소화되어야 합니다. 이를 위한 최고의 트릭은 일부 통합 테스트를 순수 단위 테스트로 변경하는 것인데, 이는 항상 쉽지 않습니다.
 
-Some teams have revert policies for commits that land in trunk (or main) that are proven as "broken" later in CI. That could be an activity for a build-cop who's going to communicate with the dev team about locking the trunk to achieve that. Or it could be a bot activity and happen instantly, as Google do in-house (35K committers in one trunk).
+일부 팀은 트럼크(또는 메인)에 착륙한 커밋이 나중에 CI에서 "깨진" 것으로 증명될 때를 위한 revert 정책을 가지고 있습니다. 이는 이를 달성하기 위해 트럼크를 잠그는 것에 대해 개발 팀과 소통할 빌드 경찰의 활동이 될 수 있습니다. 또는 Google이 사내에서 하는 것처럼 봇 활동이 되어 즉시 발생할 수 있습니다(하나의 트럼크에 35K 커미터).
 
-Some teams have some scripting in place to ensure that developers only pull/sync commits to their dev-workstations that CI has marked as passing. That could be as simple as keeping a commit ID (number or hash depending on your VCS tool) on a website somewhere, and writing a wrapper script for git-pull (or svn up) that ignores commits that happened after that one. Pushing back, with that way of working is harder in Git and Mercurial as they requires you to have pulled HEAD revision before you can push back. Subversion and Perforce don't have that limitation.
+일부 팀은 개발자들이 CI가 통과로 표시한 커밋만 개발 워크스테이션으로 pull/sync하도록 보장하는 스크립팅을 가지고 있습니다. 이는 웹사이트 어딘가에 커밋 ID(VCS 도구에 따라 번호 또는 해시)를 유지하고, 그 이후에 발생한 커밋을 무시하는 git-pull(또는 svn up)에 대한 래퍼 스크립트를 작성하는 것만큼 간단할 수 있습니다. 이러한 작업 방식으로 다시 푸시하는 것은 Git과 Mercurial에서는 더 어려운데, 이들은 푸시하기 전에 HEAD 리비전을 pull해야 하기 때문입니다. Subversion과 Perforce는 이러한 제한이 없습니다.
 
 # Alternatives to committing straight to the trunk
 
-That modern alternative that allows development teams to scale up without having a bottleneck around check-ins or increased risk of broken builds: [Short-Lived Feature Branches](/short-lived-feature-branches/).
+체크인 주변의 병목 현상이나 빌드 깨짐의 위험 증가 없이 개발팀이 확장할 수 있게 해주는 현대적인 대안: [단기 기능 브랜치](/short-lived-feature-branches/).
 
-There are also teams that send patches to review systems like Gerrit and Rietveld, instead of committing/pushing straight to trunk/main. Google pioneered this with their in-house Mondrian system in 2006, and Gerrit and Rietveld were made in the image of that. Facebook's Phabricator is another that came later. As well as code review, build-automation systems objectively verify the correctness of the proposed changes, leaving you with high confidence that the following merge/integration into trunk/main will yield a similar positive result when the same infrastructure kicks in later for CI purposes. It is important to note that the automation you attach to commits/pushes to non-trunk branches (or patch queue/review systems) is not Continuous Integration itself.
+트럼크/메인에 직접 커밋/푸시하는 대신 Gerrit이나 Rietveld 같은 리뷰 시스템에 패치를 보내는 팀들도 있습니다. Google은 2006년에 사내 Mondrian 시스템으로 이를 개척했고, Gerrit과 Rietveld는 그것을 본떠서 만들어졌습니다. Facebook의 Phabricator는 나중에 나온 또 다른 예입니다. 코드 리뷰뿐만 아니라, 빌드 자동화 시스템이 제안된 변경사항의 정확성을 객관적으로 검증하여, 후속적으로 트럼크/메인으로의 병합/통합이 동일한 인프라가 나중에 CI 목적으로 시작될 때 유사한 긍정적인 결과를 산출할 것이라는 높은 확신을 줍니다. 비-트럼크 브랜치(또는 패치 큐/리뷰 시스템)에 대한 커밋/푸시에 연결하는 자동화는 그 자체로는 지속적 통합이 아니라는 점을 주목하는 것이 중요합니다.
 
-These two alternatives, as well as committing straight to the trunk are compared in [Styles and Trade-offs](/styles/).  
+이 두 가지 대안과 트럼크에 직접 커밋하는 방식은 [스타일과 트레이드오프](/styles/)에서 비교됩니다.  

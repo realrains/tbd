@@ -1,6 +1,6 @@
 ---
 date: 2016-06-01T20:10:45+01:00
-title: Styles and Trade-offs
+title: 스타일과 트레이드오프
 weight: 60
 ---
 
@@ -21,117 +21,72 @@ figure.floatright {
 }
 </style>
 
-There are broadly three styles of trunk-based development as a daily developer activity. Depending on the number of 
-developers in the team, the release cadence, and the desired rate of commits (assuming story-sizes that support that), 
-you have trade-offs for each of the three:
+일상적인 개발자 활동으로서 트럭크 기반 개발의 세 가지 스타일이 있습니다. 팀의 개발자 수, 릴리스 주기, 그리고 원하는 커밋 빈도(그것을 지원하는 스토리 크기를 가정)에 따라, 세 가지 각각에 대한 트레이드오프가 있습니다:
 
 ![](/styles/styles-tradeoffs.png)
 
 ## Committing Straight to the Trunk
 
-Suitable for active committer counts between 1 and 100, for the same repository
+동일한 저장소에 대해 1명에서 100명의 활성 커밋터 수에 적합
 
 {{< figure src="/styles/styles-tradeoffs-l.png" class="floatleft" title="left hand side of the diagram above" >}}
 
-Traditionally Trunk-Based Development meant committing straight to the shared trunk of the VCS in question. And doing so after 
-a bunch of steps that together with the commit we will call integration.  
+전통적으로 트럭크 기반 개발은 해당 VCS의 공유 트럭크에 직접 커밋하는 것을 의미했습니다. 그리고 커밋과 함께 통합이라고 부를 일련의 단계들을 거친 후에 그렇게 합니다.
 
-This is a really high throughput way of working, 
-but it relies on developers being extremely sure their commit is not about the break the build. If they do, then a manual 
-or automatic revert gets the trunk back to a good state, and you hope nobody did a git-pull or svn-up to bring that bad 
-commit into their workstation. Or you've engineered it so that does not happen - you publish a known-passing latest commit 
-number or hash, and make a wrapper for git-pull (svn-up, etc) to go get that instead of HEAD.
+이것은 정말로 높은 처리량의 작업 방식이지만, 개발자들이 자신의 커밋이 빌드를 깨뜨리지 않는다고 극도로 확신하는 것에 의존합니다. 만약 깨뜨리면, 수동 또는 자동 되돌리기로 트럭크를 좋은 상태로 되돌리고, 아무도 git-pull이나 svn-up을 해서 그 나쁜 커밋을 자신의 워크스테이션으로 가져오지 않기를 바라야 합니다. 또는 그런 일이 일어나지 않도록 설계했을 수도 있습니다 - 알려진 통과 최신 커밋 번호나 해시를 게시하고, HEAD 대신 그것을 가져오도록 git-pull(svn-up 등)에 대한 래퍼를 만드는 것입니다.
 
-A related challenge is how long "the build" takes to execute by the CI service, versus how frequently the trunk is updated 
-with commits for all the committers that could. This is important because if the build fails (CI), there could be following
-commits that would pass if it were not for the preceding failing commit. To pick that a part could be a challenge if the 
-commit rate is high enough. Some build-cops lock the trunk at the first sign of a breakage. Best of all is a bot that 
-reverts specific commits that failed the build, but again that is hard science.  If your build is 10 seconds (start to 
-finish), and there is one commit every five minutes, then you are in a good position. If your build is five minutes and 
-your team's commits arrive every ten seconds, then you're in hell, and should try something else.
+관련된 문제는 CI 서비스가 "빌드"를 실행하는 데 걸리는 시간과 모든 커밋터들이 커밋으로 트럭크를 업데이트하는 빈도의 문제입니다. 빌드가 실패하면(CI), 이전에 실패한 커밋이 없었다면 통과했을 뒤따르는 커밋들이 있을 수 있기 때문에 중요합니다. 커밋 비율이 충분히 높으면 이를 분리하는 것이 도전이 될 수 있습니다. 일부 빌드 객은 브레이크의 첫 번째 징후에 트럭크를 잠급니다. 가장 좋은 것은 빌드에 실패한 특정 커밋들을 되돌리는 봇이지만, 역시 어려운 과학입니다. 빌드가 10초(시작부터 끝까지)이고 5분마다 커밋이 하나씩 있다면, 좋은 위치에 있는 것입니다. 빌드가 5분이고 팀의 커밋이 10초마다 도착한다면, 지옥에 있는 것이므로 다른 것을 시도해야 합니다.
 
 See [committing straight to the trunk](/committing-straight-to-the-trunk/) for more info.
 
 ## Short-Lived Feature Branches
 
-Suitable for active committer counts between 2 and 1000, for the same repository
+동일한 저장소에 대해 2명에서 1000명의 활성 커밋터 수에 적합
 
 {{< figure src="/styles/styles-tradeoffs-c.png" class="floatleft" title="center of the diagram above" >}}
 
-Git and Mercurial delivered truly lightweight branching capability. What that meant was that branches could be very quickly 
-created and receive commits that are momentarily divergent from trunk or main (in our case) and then be merged back later
-when ready. Then finally, and crucially, the branch that facilitated that short-lived divergence could be deleted quickly
-leaving only the the commits added to the effective lined of commits culminating in HEAD for trunk or main.  In that
-regard it is identically to the patch review way of working for trunk based development.  That was all just a small 
-data point for Git/Mercurial usage, until GitHub launches and had pull-requests as a feature from launch. Built in to that 
-was a code review tool. This is a very compelling setup for unsolicited code contributions - making SourceForce and the 
-Apache Software Foundation appear ancient, by comparison.
+Git과 Mercurial은 진정한 경량 브랜칭 기능을 제공했습니다. 이것이 의미하는 바는 브랜치를 매우 빠르게 생성할 수 있고, 트럭크나 main(우리의 경우)에서 일시적으로 분기하는 커밋들을 받은 다음, 준비가 되면 나중에 다시 머지할 수 있다는 것이었습니다. 그리고 마지막에, 중요하게도, 그 단기간의 분기를 촉진한 브랜치를 빠르게 삭제할 수 있어서, 트럭크나 main의 HEAD로 마무리되는 효과적인 커밋 라인에 추가된 커밋들만 남기게 됩니다. 그런 점에서 트럭크 기반 개발의 패치 리뷰 작업 방식과 동일합니다. 이것은 GitHub가 출시되고 출시부터 pull-request를 기능으로 제공하기 전까지는 Git/Mercurial 사용의 작은 데이터 포인트에 불과했습니다. 그기에는 코드 리뷰 도구가 내장되어 있었습니다. 이것은 요청하지 않은 코드 기여에 대해 매우 매력적인 설정으로, 비교적으로 SourceForce와 Apache Software Foundation을 고대적으로 보이게 만들었습니다.
 
-Teams can form around the GitHub pull-request workflow, and still do Trunk-Based Development. What you get (if you've 
-attached build automation too), is a trunk or main that's never broken (or 1/1000th as likely to). The trade-off is that 
-you have to persuade co-workers to review your commit(s) in a time frame that suits you.  There's a risk that you'd end up 
-putting more commits in the pull-request than the straight-to-trunk experts would do. But you don't have to. You could 
-stream four separate facilitating commits all the way into the trunk, and later the fifth that would complete/activate the 
-feature you were trying to implement as specified by the Agile story/card. Not only is there a risk of more-commits 
-than you'd do if you could push directly, there's a risk of taking more time too. If your average story size should be 
-one day, a slow-review and slow-build reality for the pull-request way, might push you into multi-day stories/cards, and 
-from that be doing the opposite of getting to continuous delivery.
+팀들은 GitHub pull-request 워크플로우를 중심으로 형성될 수 있고, 여전히 트럭크 기반 개발을 할 수 있습니다. (빌드 자동화도 연결했다면) 얻을 수 있는 것은 절대 깨지지 않는(또는 1/1000 정도의 가능성을 가진) 트럭크나 main입니다. 트레이드오프는 당신에게 맞는 시간 프레임 내에 동료들이 당신의 커밋들을 리뷰하도록 설득해야 한다는 것입니다. 트럭크 직접 전문가들이 할 수 있는 것보다 pull-request에 더 많은 커밋을 넣게 될 위험이 있습니다. 하지만 그렇게 할 필요는 없습니다. 4개의 별도의 촉진 커밋을 모두 트럭크에 스트리밍하고, 나중에 애자일 스토리/카드에서 명시한 대로 구현하려고 했던 기능을 완성/활성화할 5번째 커밋을 추가할 수 있습니다. 직접 푸시할 수 있었다면 할 수 있는 것보다 더 많은 커밋의 위험이 있을 뿐만 아니라, 더 많은 시간이 걸릴 위험도 있습니다. 평균 스토리 크기가 하루여야 한다면, pull-request 방식의 느린 리뷰와 느린 빌드 현실이 여러 날의 스토리/카드로 밀어 넣어, 지속적 전달에 도달하는 것과 반대되는 결과를 날 수 있습니다.
 
 See [short-lived feature branches](/short-lived-feature-branches/) for more info.
 
 ## Coupled "Patch Review" System
 
-Suitable for active committer counts between 2 and 40,000, for the same repository
+동일한 저장소에 대해 2명에서 40,000명의 활성 커밋터 수에 적합
 
-"We do Trunk-Based Development" - Googler Rachel Potvin - @Scale keynote, Sept 2015 (14 mins in):
+"우리는 트럭크 기반 개발을 합니다" - Google의 Rachel Potvin - 2015년 9월 @Scale 기조강연 (14분 지점):
 
 ![](/branch-for-release/atscale.png)
 
 {{< figure src="/styles/styles-tradeoffs-r.png" class="floatright" title="right hand side of the diagram above" >}}
 
-Perhaps before others in the early 2000's, Google hit a ceiling on how many developers could commit to a trunk in a monorepo, 
-without tripping each other up. That would be build-breakages mostly, but also commits that wouldn't be up to coding standards
-even if the build still passed.  Say Google managed to get 1000 developers and QA automators working in with commits straight 
-into the trunk, before deciding that something needed to gate that. What resulted was a patch review system that would
-ultimately be called Mondrian and be announced to the world in 2006 at a tech talk in Mountain View.  This was a system that
-Google had written to augment Perforce (the VCS they used up to 2012), to provide a place where code could be reviewed per-commit, and
-also build-automation results could be collated. 
+아마도 2000년대 초 다른 사람들보다 먼저, Google은 모노레포에서 서로 방해하지 않고 트럭크에 커밋할 수 있는 개발자 수의 한계에 도달했습니다. 주로 빌드 브레이크이지만, 빌드가 여전히 통과하더라도 코딩 표준에 맞지 않는 커밋들도 있었습니다. 무언가를 게이팅해야 한다고 결정하기 전에, Google이 1000명의 개발자와 QA 자동화 담당자들이 트럭크에 직접 커밋하도록 작업하게 만들었다고 말해보겠습니다. 그 결과 최종적으로 Mondrian이라고 불리게 될 패치 리뷰 시스템이 나왔고, 2006년 Mountain View의 테크 토크에서 세계에 발표되었습니다. 이는 Google이 Perforce(2012년까지 사용했던 VCS)를 향상시키기 위해 작성한 시스템으로, 커밋별로 코드를 리뷰할 수 있는 장소를 제공하고 빌드 자동화 결과도 취합할 수 있었습니다. 
 
-Today, patch review systems include Gerrit, Rietveld and Phabricator. The latter by Facebook, and the first two with Googler 
-involvement.  These are not branches of course, they are held outside source-control in a relational schema. Their reason 
-for existence is to marshal pending changes, before they arrive in trunk/main and to guarantee they are good to be 
-integrated.
+오늘날 패치 리뷰 시스템에는 Gerrit, Rietveld, 그리고 Phabricator가 포함됩니다. 마지막 것은 Facebook에서 만들었고, 처음 두 개는 Google 직원들이 참여했습니다. 물론 이들은 브랜치가 아니며, 관계형 스키마에서 소스 제어 외부에 보관됩니다. 이들의 존재 이유는 변경 사항들이 trunk/main에 도착하기 전에 대기 중인 변경 사항들을 관리하고, 통합하기에 좋은 상태임을 보장하는 것입니다.
 
 ## The Importance of a Local build
 
-In all variants of Trunk-Based Development teams run the full build locally (compile, unit tests, a range of integration tests) and see that it pass, **before** declaring 'done' and committing/pushing the work to the eyes of teammates and bots (code review / pull-request), or directly into trunk/main. They do not **at all** use build automation as a crutch in order to determine whether their commit(s) were good or bad. Instead they determine that themselves on their dev workstation or containers/VMs that are dedicated to them, and do so **before** pushing something towards code review and bot scrutiny.  As mentioned above keeping this build fast is very important, and not having a fast build is one of the key drivers to other branching models and repo sharding. Indeed it is one of the key drivers to slower release cadences too.
+트럭크 기반 개발의 모든 변형에서 팀들은 전체 빌드를 로컬로 실행하고(컴파일, 단위 테스트, 다양한 통합 테스트) 통과하는 것을 확인한 후, '완료'를 선언하고 작업을 동료들과 봇들의 눈에 커밋/푸시(코드 리뷰 / pull-request)하거나 trunk/main에 직접 커밋합니다. 그들은 자신의 커밋이 좋거나 나쁜지를 결정하기 위해 빌드 자동화를 목발이로 사용하지 **전혀** 않습니다. 대신 자신의 개발 워크스테이션이나 전용 컨테이너/VM에서 스스로 결정하며, 코드 리뷰와 봇 정밀 검사를 향해 무언가를 푸시하기 **전에** 그렇게 합니다. 위에서 언급했듯이 이 빌드를 빠르게 유지하는 것이 매우 중요하며, 빠른 빌드가 없는 것이 다른 브랜칭 모델과 리포 샤딩의 주요 동력 중 하나입니다. 실제로 느린 릴리스 주기의 주요 동력 중 하나이기도 합니다.
 
 ## Choosing a style
 
-While it is best to keep developer teams small, sometime there are business pressures to grow a dev team in order to do 
-more in parallel. Indeed, with monorepo configurations that could be more dev teams sharing one repo, even if they
-have their own release cadences, and separate team organization to other teams.
+개발자 팀을 작게 유지하는 것이 가장 좋지만, 더 많은 것을 병렬로 수행하기 위해 개발 팀을 키우라는 비즈니스 압력이 때때로 있습니다. 실제로 모노레포 구성에서는 각자 고유한 릴리스 주기와 다른 팀들과 별도의 팀 조직을 가지고 있더라도, 하나의 리포를 공유하는 더 많은 개발 팀들이 있을 수 있습니다.
 
-If Google had (say) 1000 committers doing "straight to the trunk" for a single monorepo back in 2002, should you?  No, not 
-since alternates are now possible. If Google had the Mondrian of 2006 back in 2002, they would have moved to that way of working sooner. 
+Google이 2002년에 단일 모노레포에 대해 1000명의 커밋터가 "트럭크 직접"을 했다면, 당신도 그래야 할까요? 아니요, 이제 대안이 가능하기 때문입니다. Google이 2002년에 2006년의 Mondrian을 가지고 있었다면, 더 일찍 그런 작업 방식으로 이동했을 것입니다. 
 
-What is the cut off point today?  Super skilled XP era developers who are in charge of dev teams and can train developers in the applicable 
-way of working, might say the cut-off is now 100 committers. People who've only ever know the pull-request way of working may 
-suggest 10 committers is the cut off point. They may even make a case for 2 committers.  You could well be in a world 
-where quorums naturally form within teams, leading to new development directions to be effectively set.  In Google, it was 
-employee #1 Craig Silverstein who initially held Google to the monorepo and trunk-based development. And he perhaps did 
-that despite quorums forming and group wishes to do something else.
+오늘날의 임계점은 어디일까요? 개발 팀을 책임지고 개발자들을 해당 작업 방식으로 훈련시킬 수 있는 매우 숙련한 XP 시대 개발자들은 이제 임계점이 100명의 커밋터라고 말할 수 있습니다. pull-request 작업 방식만을 알아온 사람들은 10명의 커밋터가 임계점이라고 제안할 수 있습니다. 그들은 심지어 2명의 커밋터에 대한 논리를 세울 수도 있습니다. 팀 내에서 정족수가 자연스럽게 형성되어 새로운 개발 방향이 효과적으로 설정되는 세계에 있을 수 있습니다. Google에서는 1번 직원 Craig Silverstein이 처음에 Google을 모노레포와 트럭크 기반 개발에 묶어둔 사람이었습니다. 그리고 아마 그는 정족수가 형성되고 다른 것을 하고 싶어하는 그룹의 예원에도 불구하고 그렇게 했을 것입니다.
 
-A list of trade-offs are:
+트레이드오프 목록은 다음과 같습니다:
 
-* Whether your build technology needs to build 'everything' for every commit. Google's Blaze (Bazel in opensource-land) does not.
-* Whether your source-control system has a push/pull bottleneck and whether you've reached that with all the committers in one repo
-* The median build duration, versus that commit rate.
-* How often your build-automation infra falls behind the commits/pull-requests that need to be compiled/tested.
-* Whether your developers can avoid using the automated builds as a crutch
-* Whether follow-up commits are a workable way of addressing things that need improvements
-* Whether the developers are good at separating refactoring commits from functional commits, and indeed "baby commits" generally.
-* Whether your team can handle code-review feedback **after** commit/push to trunk/main or not
+* 당신의 빌드 기술이 모든 커밋에 대해 '모든 것'을 빌드해야 하는지 여부. Google의 Blaze(오픈소스 영역에서는 Bazel)는 그렇지 않습니다.
+* 당신의 소스 제어 시스템이 push/pull 병목을 가지고 있는지, 그리고 하나의 리포에 있는 모든 커밋터들로 그것에 도달했는지
+* 커밋 비율 대비 중간 빌드 지속 시간
+* 빌드 자동화 인프라가 컴파일/테스트해야 하는 커밋/pull-request들보다 얼마나 자주 뒤처지는지
+* 당신의 개발자들이 자동화된 빌드를 목발로 사용하는 것을 피할 수 있는지
+* 후속 커밋이 개선이 필요한 것들을 다루는 실행 가능한 방법인지
+* 개발자들이 리팩토링 커밋과 기능적 커밋을 잘 분리하고, 실제로 일반적으로 "베이비 커밋"을 잘 하는지
+* 당신의 팀이 trunk/main에 커밋/푸시한 **후에** 코드 리뷰 피드백을 처리할 수 있는지 여부
  
  
 

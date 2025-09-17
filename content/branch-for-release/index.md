@@ -1,6 +1,6 @@
 ---
 date: 2016-05-05T19:56:50+01:00
-title: Branch for release
+title: 릴리스를 위한 브랜치
 weight: 55
 ---
 
@@ -9,120 +9,88 @@ weight: 55
 <span style="margin-left: 30px">(1998's High-Level SCM Best Practices white paper from Perforce)</span>
 {{< /quote >}}
 
-If a team is pushing production releases monthly, then they are also going to have to push bug-fix releases
-between planned releases. To facilitate that, it is common for Trunk-Based Development Teams to make a release
-branch on a just in time basis - say a few days before the release. That becomes a stable place, given the developers
-are still streaming their commits into the trunk at full speed.
+팀이 월별로 프로덕션 릴리스를 푸시한다면, 계획된 릴리스 사이에 버그 수정 릴리스도 푸시해야 할 것입니다. 이를 위해 트럭크 기반 개발 팀들은 적시 (just in time) 기준으로 - 릴리스 며칠 전에 릴리스 브랜치를 만드는 것이 일반적입니다. 개발자들이 여전히 전속력으로 트럭크에 커밋을 스트리밍하고 있기 때문에, 이것이 안정적인 장소가 됩니다.
 
-The incompatible policy (ref Wingerd & Seiwald above), that the release branch "should not receive continued development work".
+호환되지 않는 정책(위의 Wingerd & Seiwald 참조)에 따르면, 릴리스 브랜치는 "지속적인 개발 작업을 받아서는 안 됩니다".
 
 ![](branch_for_release.png)
 ([key](/key/))
 
-^ Trunk, two and a half release branches, five releases (two planned, three unplanned), and two cherry-pick bug fixes
+^ 트럭크, 2.5개의 릴리스 브랜치, 5개의 릴리스(계획된 2개, 계획되지 않은 3개), 그리고 2개의 체리픽 버그 수정
 
-{{< note title="CD teams do not do release branches" >}}
-High throughput, [Continuous Delivery](/continuous-delivery/) teams can ignore this - if they had a lemon in production, they choose a
-roll-forward strategy for solving it, meaning the fix for a bug is in the trunk, and the release to production is from the trunk.
+{{< note title="CD 팀은 릴리스 브랜치를 사용하지 않습니다" >}}
+높은 처리량의 [지속적 전달](/continuous-delivery/) 팀은 이를 무시할 수 있습니다 - 프로덕션에 문제가 있다면, 롤포워드 전략을 선택하여 해결합니다. 즉, 버그 수정은 트럭크에서 이루어지고, 프로덕션으로의 릴리스도 트럭크에서 이루어집니다.
 {{< /note >}}
 
 ## Who is committing where?
 
-Developers are committing (green dots) at the highest throughput rate to the trunk, and do not slow up or freeze around a
-branch-cut or with proximity to a release. Developers as a group are **not** committing to the release branch (see below).
+개발자들은 트럭크에 최고 처리량 속도로 커밋(녹색 점)하고 있으며, 브랜치 컷이나 릴리스가 임박해도 속도를 늦추거나 프리즈하지 않습니다. 개발자 그룹은 릴리스 브랜치에 커밋하지 **않습니다**(아래 참조).
 
 ![](branch_for_release2.png)
 ([key](/key/))
 
-The branch cut itself is a commit. Subversion and Perforce would technically have a bigger commit here, but all
-VCS systems in use today would count the commit as 'lightweight' in terms of its impact on the history/storage,
-and the time taken to create.
+브랜치 컷 자체가 하나의 커밋입니다. Subversion과 Perforce는 기술적으로 여기서 더 큰 커밋을 가질 수 있지만, 오늘날 사용되는 모든 VCS 시스템은 히스토리/저장소에 미치는 영향과 생성에 걸리는 시간 측면에서 이 커밋을 '경량'으로 간주할 것입니다.
 
-That red dot is an accidental build break that was fixed (somehow) soon after.
+빨간 점은 우발적인 빌드 브레이크로, 곧바로 (어떻게든) 수정되었습니다.
 
 ## Late creation of release branches
 
-Some teams [release from a tag on the trunk](/release-from-trunk/) and do not create a branch at that time. That in
-itself is **an alternate practice to this one, "branch for release"**.
+일부 팀은 [트럭크의 태그에서 릴리스](/release-from-trunk/)하며 그 시점에 브랜치를 생성하지 않습니다. 이것 자체가 "릴리스를 위한 브랜치"와는 **다른 관행**입니다.
 
-Those teams wait for a bug that needs fixing for a released, before creating a branch from the release tag (if they are
-not going to just issue another release from the trunk).  
+이런 팀들은 릴리스된 것에 대해 수정이 필요한 버그가 생길 때까지 기다린 후, 릴리스 태그에서 브랜치를 생성합니다(트럭크에서 다른 릴리스를 발행하지 않을 경우).
 
-Brad Appleton points out that many do not realize that branches can be created **retroactively**. That is taken advantage
-of here in the case of bugs after "release from a tag", or even changes for point releases.
+Brad Appleton은 많은 사람들이 브랜치를 **소급적으로** 생성할 수 있다는 것을 깨닫지 못한다고 지적합니다. 이는 "태그에서 릴리스" 후 버그가 발생한 경우나 포인트 릴리스를 위한 변경에서 여기서 활용됩니다.
 
 ## Fix production bugs on Trunk
 
-The best practice for Trunk-Based Development teams is to reproduce the bug on the trunk, fix it there with a test,
-watch that be verified by the CI server, then cherry-pick that to the release branch and wait for a CI server
-focusing on the release branch to verify it there too. Yes, the CI pipeline that guards the trunk is going to
-be duplicated to guard active release branches too.
+트럭크 기반 개발 팀의 모범 사례는 트럭크에서 버그를 재현하고, 테스트와 함께 거기서 수정한 다음, CI 서버에서 검증되는 것을 확인하고, 그것을 릴리스 브랜치에 체리픽하여 릴리스 브랜치에 집중된 CI 서버에서도 검증되기를 기다리는 것입니다. 그렇습니다, 트럭크를 보호하는 CI 파이프라인이 활성 릴리스 브랜치들도 보호하도록 복제될 것입니다.
 
-{{< warning title="A cherry-pick is not a regular merge" >}}
-A cherry-pick merge takes a specific commit (or commits) and merges that to the destination branch. It skips
-one or more commits that happened before it, but after the branch was cut. All VCS tools track which commits
- have been merged and which ones not, so you can do more cherry picks later.
+{{< warning title="체리픽은 일반적인 머지가 아닙니다" >}}
+체리픽 머지는 특정 커밋(또는 커밋들)을 취해서 대상 브랜치에 머지합니다. 브랜치가 컷된 후에 발생했지만 그 이전에 일어난 하나 이상의 커밋들을 건너뜁니다. 모든 VCS 도구는 어떤 커밋이 머지되었고 어떤 것이 그렇지 않은지 추적하므로, 나중에 더 많은 체리픽을 할 수 있습니다.
 {{< /warning >}}
 
 ### Cherry-picks from the trunk to branch ONLY
 
-You should not fix bugs on the release branch in the expectation of cherry-picking them back to the trunk.
-Why? Well in case you forget to do that in the heat of the moment. Forgetting means a regression in production some
-weeks later (and someone getting fired). It can happen if things are being fixed in the night by a tired developer who
-wants to get back to bed.
+릴리스 브랜치에서 버그를 수정하여 트럭크로 체리픽할 것을 기대해서는 안 됩니다.
+왜일까요? 급한 상황에서 그것을 잊을 수 있기 때문입니다. 잊는다는 것은 몇 주 후 프로덕션에서 회귀가 발생한다는 의미입니다(그리고 누군가가 해고될 수 있습니다). 이는 피곤한 개발자가 밤에 빨리 잠자리에 돌아가고 싶어서 문제를 수정하는 경우에 발생할 수 있습니다.
 
 ![](branch_for_release3.png)
 ([key](/key/))
 
-This rule for Trunk Based Development remains difficult to accept, even within teams practicing everything else about
-Trunk-Based Development. It takes just one regression though for a policy change to be made for the team.
+트럭크 기반 개발을 위한 이 규칙은 트럭크 기반 개발의 다른 모든 것을 실천하는 팀 내에서도 받아들이기 어려운 상태로 남아있습니다. 하지만 단 한 번의 회귀만으로도 팀에 대한 정책 변경이 이루어집니다.
 
-Of course, sometimes you **absolutely cannot** reproduce the bug on trunk. In that case you have to do it the other way round, despite
-everything mentioned above, but understand you have introduced risk of regression.
+물론 때로는 트럭크에서 버그를 **절대적으로 재현할 수 없는** 경우가 있습니다. 그런 경우 위에서 언급한 모든 것에도 불구하고 반대 방향으로 해야 하지만, 회귀 위험을 도입했다는 것을 이해해야 합니다.
 
 ### Google's Rachel Potvin on Cherry picks
 
-In a talk at the @Scale conference in Sept 2015, "Why Google Stores Billions of Lines of Code in a Single Repository",
-there was a slide that depicts cherry-picks in a branch diagram:
+2015년 9월 @Scale 컨퍼런스에서 "Google이 수십억 줄의 코드를 단일 저장소에 저장하는 이유"라는 발표에서, 브랜치 다이어그램에서 체리픽을 묘사한 슬라이드가 있었습니다:
 
 ![](atscale.png)
 
 The presenter, Rachel Potvin, said (14 mins in):
 
-"So at Google we do what's called Trunk-Based Development. I should note that it is the combination of Trunk-Based Development with a centralized repository that really defines the monolithic model of source code management. So
-what Trunk-Based Development means for us that typically Piper users all work from HEAD or a single copy of the most recent version of the codebase. When developers commit to Piper their changes are immediately visible and usable by other engineers. Branching for development at Google is exceedingly rare and Trunk-Based Development is beneficial partly because you avoid the painful merges that often occur when you need to reconcile long lived branches.  Branches however are used for releases. **So a release branch is typically a snapshot from trunk with an 
-optional number of cherry picks that are developed on trunk and then pulled into the branch**."
+"그래서 Google에서는 트럭크 기반 개발이라고 불리는 것을 합니다. 중앙 집중식 저장소와 트럭크 기반 개발의 결합이 실제로 소스 코드 관리의 모놀리식 모델을 정의한다는 점을 언급해야 합니다. 트럭크 기반 개발이 우리에게 의미하는 것은 일반적으로 Piper 사용자들이 모두 HEAD 또는 코드베이스의 최신 버전의 단일 사본에서 작업한다는 것입니다. 개발자들이 Piper에 커밋할 때 그들의 변경사항은 다른 엔지니어들에게 즉시 보이고 사용 가능합니다. Google에서 개발을 위한 브랜칭은 극히 드물며, 트럭크 기반 개발은 부분적으로 장기간 유지되는 브랜치들을 조정해야 할 때 종종 발생하는 고통스러운 머지를 피할 수 있기 때문에 유익합니다. 그러나 브랜치는 릴리스에 사용됩니다. **따라서 릴리스 브랜치는 일반적으로 트럭크에서 개발되어 브랜치로 끌어온 선택적 수의 체리픽과 함께 트럭크의 스냅샷입니다**."'
 
-We've bolded the cherry-pick bit ourselves.  Readers with beady eyes will note that Rachel alludes to 
-dev branches other than trunk for 'rare' reasons. We may cheekily suggest that Google should learn a little more about [Branch by Abstraction](/branch-by-abstraction/).
+체리픽 부분은 우리가 굵게 표시했습니다. 예리한 눈을 가진 독자들은 Rachel이 '드문' 이유로 트럭크가 아닌 다른 개발 브랜치를 암시한다는 것을 알 수 있을 것입니다. 우리는 건방지게 Google이 [추상화에 의한 브랜칭](/branch-by-abstraction/)에 대해 조금 더 배워야 한다고 제안할 수 있습니다.
 
 ### Merge Meister role
 
-The process of merging commits from trunk to the release branch using 'cherry pick' is a role for a single developer
-in a team. Or dev pair, if you are doing Extreme Programming. Even then, it is a part time activity. The dev or pair
-probably needs to police a list of rules before doing the cherry pick. Rules like which business representative
-signed off on the merge. Perhaps the role should also rotate each day.
+'체리픽'을 사용하여 트럭크에서 릴리스 브랜치로 커밋을 머지하는 과정은 팀의 단일 개발자의 역할입니다. 또는 익스트림 프로그래밍을 하고 있다면 개발자 페어입니다. 그렇다 하더라도 이는 파트타임 활동입니다. 개발자나 페어는 체리픽을 수행하기 전에 규칙 목록을 감시해야 할 것입니다. 어떤 비즈니스 담당자가 머지를 승인했는지와 같은 규칙들 말입니다. 아마도 이 역할은 매일 순환되어야 할 수도 있습니다.
 
-Some teams update a wiki to audit what made it to the release branch after branch cut, and some use ticket system as
-this by its nature interrupting and requiring of an audit trail of approvals.
+일부 팀은 브랜치 컷 후 릴리스 브랜치에 무엇이 들어갔는지 감사하기 위해 위키를 업데이트하고, 일부는 이것이 본질적으로 중단적이고 승인의 감사 추적을 요구하기 때문에 티켓 시스템을 사용합니다.
 
 ## Patch releases
 
-It could be that your team has pushed a release out from a release branch, and now has a bug to remediate in
-production. If the release cadence suits it, a cherry-pick of a bug fix from the trunk to the release branch
-and a point release from the same branch is fine.
+당신의 팀이 릴리스 브랜치에서 릴리스를 푸시했고, 이제 프로덕션에서 수정해야 할 버그가 있을 수 있습니다. 릴리스 주기가 적합하다면, 트럭크에서 릴리스 브랜치로 버그 수정을 체리픽하고 같은 브랜치에서 포인트 릴리스를 하는 것이 좋습니다.
 
 ### Tag instead of branch
 
-Releasing from a tag on the trunk is a decent optimization for many teams, if possible. The tag could be numbered for
-the release (say v1.1.1), and the branch can be avoided completely. Perhaps if there is a bug in production and a branch
-is retroactively created from that tag, and the patch release (see above) can happen from there.
+가능하다면 트럭크의 태그에서 릴리스하는 것은 많은 팀에게 괜찮은 최적화입니다. 태그는 릴리스에 대해 번호를 매길 수 있고(예: v1.1.1), 브랜치는 완전히 피할 수 있습니다. 아마도 프로덕션에 버그가 있고 그 태그에서 소급적으로 브랜치가 생성된다면, 패치 릴리스(위 참조)가 거기서 일어날 수 있습니다.
 
 ## Release branch deletion
 
-Release branches are deleted some time after release activity from them ceases. Not immediately, but when it is clear release is no longer in production. Release branches are NOT merged back into trunk.
-That is usually when releases from succeeding release branches have gone live. This is a
-harmless tidying activity - branches can be undeleted again easily enough in all VCS choices. In git, a tag needs to be created from the released commit before deleting the release branch, since dangling commits will be garbage collected.
+릴리스 브랜치는 릴리스 활동이 중단된 후 일정 시간이 지나면 삭제됩니다. 즉시가 아니라, 릴리스가 더 이상 프로덕션에 있지 않다는 것이 명확할 때입니다. 릴리스 브랜치는 트럭크로 다시 머지되지 **않습니다**.
+이는 보통 후속 릴리스 브랜치들의 릴리스가 라이브되었을 때입니다. 이는 무해한 정리 활동입니다 - 모든 VCS 선택에서 브랜치는 쉽게 다시 복구될 수 있습니다. git에서는 댕글링 커밋이 가비지 컬렉션될 것이므로 릴리스 브랜치를 삭제하기 전에 릴리스된 커밋에서 태그를 생성해야 합니다.
 
 # References elsewhere
 

@@ -1,6 +1,6 @@
 ---
 date: 2016-10-01T20:08:11+01:00
-title: Alternative branching models
+title: 대안 브랜치 모델
 weight: 101
 ---
 
@@ -9,70 +9,57 @@ weight: 101
 <span style="margin-left: 30px">(1998's High-Level SCM Best Practices white paper from Perforce)</span>
 {{< /quote >}}
 
-## Modern claimed high-throughput branching models
+## 현대의 고처리량 브랜치 모델
 
 ### GitHub flow
 
-This is sooooo close to PR-centric Trunk-Based Development. Why? Because it is a branching model that has individual
-developers active concurrently in more than one (short-lived) branch (or fork). Or developer pairs, rather than
-individuals.
+이는 PR 중심의 트렁크 기반 개발에 매우 가깝습니다. 왜냐하면 개발자 개인이 동시에 여러 개의 (단기적인) 브랜치(또는 포크)에서 활동하는 브랜치 모델이기 때문입니다. 또는 개인보다는 개발자 쌍이 작업하기도 합니다.
 
-The crucial difference is **where** the release is performed from.
+중요한 차이점은 릴리스가 **어디서** 수행되는가입니다.
 
-The GitHub flow thing showing a release-from-branch step, before the merge back to the main (trunk):
+GitHub flow는 메인(트렁크)에 병합하기 전에 브랜치에서 릴리스하는 단계를 보여줍니다:
 
 ![](githubflow1.png)
 ([key](/key/))
 
-One problem with this is the small risk of regression in the following release - that would be if the release goes out, but 
-the branch is never merged back. Another is that it may indeed not have items in it from the trunk that were part of a 
-previous release (actually causing a regression).
+이 방식의 한 가지 문제는 다음 릴리스에서 회귀(regression)가 발생할 작은 위험이 있다는 것입니다. 릴리스는 나갔지만 브랜치가 다시 병합되지 않는 경우가 그렇습니다. 또 다른 문제는 이전 릴리스의 일부였던 트렁크의 항목들이 포함되지 않을 수 있어서 (실제로 회귀를 야기할 수 있다는 것입니다).
 
-As the GitHub documentation portrays, review comments are part of the process. They are the speech
-bubbles in timeline above followed by another commit, which presumably addressed the review feedback. 
+GitHub 문서가 보여주듯이, 리뷰 댓글은 프로세스의 일부입니다. 위의 타임라인에서 말풍선으로 표시되고 그 뒤에 또 다른 커밋이 이어지는데, 이는 리뷰 피드백을 반영한 것으로 보입니다.
 
-How Trunk-Based Development modifies the GitHub Flow model:
+트렁크 기반 개발이 GitHub Flow 모델을 수정하는 방법:
 
 ![](../5-min-overview/trunk_pr.png)
 ([key](/key/))
 
-After the dust has settled, and the [short-lived feature branch](/short-lived-feature-branches/) has been deleted, the commits are not smushed together
-in a bigger one (as would be the case Subversion and Perforce), they instead zip into their respective places in the
-commit history, which is not as linear as we present here:
+상황이 정리되고 [단기 기능 브랜치](/short-lived-feature-branches/)가 삭제된 후, 커밋들은 더 큰 하나로 뭉쳐지지 않습니다(Subversion과 Perforce의 경우처럼). 대신 커밋 히스토리의 각각의 적절한 위치로 들어가게 되는데, 이는 여기서 제시한 것만큼 선형적이지 않습니다:
 
 ![](githubflow3.png)
 ([key](/key/))
 
-Of course, if you rebase/squash your series of commits, they could land in the trunk as a single commit.  Also note that
-the review commentary is still available after the branch is deleted, as it should be.  
+물론 일련의 커밋을 rebase/squash하면 트렁크에 단일 커밋으로 들어갈 수 있습니다. 또한 브랜치가 삭제된 후에도 리뷰 의견이 여전히 사용 가능하다는 점을 주목하세요. 그래야 하는 것이 맞습니다.
 
-See the GitHub Flow landing page for more{{< ext url="https://guides.github.com/introduction/flow/" >}}
+자세한 내용은 GitHub Flow 랜딩 페이지를 참조하세요{{< ext url="https://guides.github.com/introduction/flow/" >}}
 
-### GitFlow and similar
+### GitFlow 및 유사한 모델
 
-Git Flow is incompatible with Trunk-Based Development.
+Git Flow는 트렁크 기반 개발과 호환되지 않습니다.
 
-There are plenty of people in the modern age that swear by this model, and feel it has plenty of room to scale with few
-downsides. It is a branching model that has **groups** of developers active concurrently in more than one branch (or fork).
+현대에는 이 모델을 맹신하고, 단점이 거의 없이 확장할 여지가 충분하다고 느끼는 사람들이 많이 있습니다. 이는 개발자 **그룹**이 동시에 여러 브랜치(또는 포크)에서 활동하는 브랜치 모델입니다.
 
 ![](gitflow.png)
 ([key](/key/))
 
-- Diagram copied from Vincent Driessen's 2010 article on GitFlow: "A successful Git branching model"{{< ext url="http://nvie.com/posts/a-successful-git-branching-model" >}}
+- 다이어그램은 Vincent Driessen의 2010년 GitFlow 기사 "A successful Git branching model"에서 복사함{{< ext url="http://nvie.com/posts/a-successful-git-branching-model" >}}
 
-It looks like you'll not be able to do [concurrent development of consecutive releases](/concurrent-development-of-consecutive-releases/)
-with this branching model, or the hedging that [Feature Flags](/feature-flags/) and [Branch by Abstraction](/branch-by-abstraction/)
-enable.
+이 브랜치 모델로는 [연속적 릴리스의 동시 개발](/concurrent-development-of-consecutive-releases/)이나 [기능 플래그](/feature-flags/)와 [추상화에 의한 브랜치](/branch-by-abstraction/)가 가능하게 하는 헤징(hedging)을 할 수 없을 것 같습니다.
 
-## Legacy branching models
+## 레거시 브랜치 모델
 
-## More than one trunk
+## 여러 개의 트렁크
 
-This seems OK, but has many pitfalls. Consider **not** doing this model.
+이는 괜찮아 보이지만 많은 함정이 있습니다. 이 모델을 **하지 않는** 것을 고려해보세요.
 
-Some have a single repository with many trunks (and many branches - release or not). That is not uncommon with VCS
-choices that do not have an upper limit on size (including history). You are at least allowing for atomic commits across many
-of those trunks, which can happen if you have a large refactoring, and atomic commits are always desirable.
+일부는 많은 트렁크(그리고 많은 브랜치 - 릴리스용이든 아니든)를 가진 단일 저장소를 사용합니다. 이는 크기(히스토리 포함)에 상한이 없는 VCS 선택에서는 드물지 않습니다. 적어도 이러한 많은 트렁크에 걸쳐 원자적 커밋을 허용하고 있는데, 이는 대규모 리팩토링이 있을 때 발생할 수 있으며, 원자적 커밋은 항상 바람직합니다.
 
 ```
 root/    
@@ -105,10 +92,7 @@ root/
         # test source directory tree
 ```
 
-Many trunks becomes undesirable if you have lock-step release (same cadence) for all the separate trunks in the repo,
-and for all of those you
-are 'branching for release'. You have made it harder for the larger thing to be build from root. Better would be one
-trunk with three modules, and a recursive build system, or one of the modern directed graph build systems like Buck or Bazel:
+저장소의 모든 별도 트렁크에 대해 동기화된 릴리스(같은 주기)가 있고, 그 모든 것에 대해 '릴리스를 위한 브랜치'를 만들고 있다면 많은 트렁크는 바람직하지 않게 됩니다. 루트에서 더 큰 것을 빌드하기 어렵게 만들었습니다. 세 개의 모듈을 가진 하나의 트렁크와 재귀적 빌드 시스템, 또는 Buck이나 Bazel 같은 현대적인 방향 그래프 빌드 시스템 중 하나가 더 좋을 것입니다:
 
 ```
 root/    
@@ -135,113 +119,86 @@ root/
 
 
 
-This way at least, you get to make one branch representing the release (with cherry-picks to it as bugs are eliminated).
+이렇게 하면 적어도 릴리스를 나타내는 하나의 브랜치를 만들 수 있습니다(버그가 제거됨에 따라 체리픽으로).
 
-Even if you have different release cadences, you can still engineer a trunk this way, you just have to have a build 
-system that can reduce to the modules being tested and deployed, skipping those that won't be. See [Monorepos](/monorepos/)
-and [expanding and contracting monorepos](/expanding-contracting-monorepos/).
+다른 릴리스 주기를 가지고 있더라도, 여전히 이런 식으로 트렁크를 설계할 수 있습니다. 단지 테스트되고 배포되는 모듈로 축소할 수 있고, 그렇지 않은 것들은 건너뛸 수 있는 빌드 시스템을 가져야 합니다. [모노레포](/monorepos/)와 [확장 축소 모노레포](/expanding-contracting-monorepos/)를 참조하세요.
 
-### Mainline
+### 메인라인
 
-Mainline is diametrically opposite to Trunk-Based Development - do not do this.
+메인라인은 트렁크 기반 개발과 정반대입니다 - 이렇게 하지 마세요.
 
-Mainline is a branching model that was promoted for ClearCase implementations. It is the principal branching
-model that Trunk-Based Development opposes. Mainline is a branch that will last forever&#10033;. Off that, branches are formed
-for teams to do development work on. When that work is complete, a release may happen from that branch, and there is a
-**big** merge down to the mainline. On the way to the release, the branch may be frozen.
+메인라인은 ClearCase 구현을 위해 추진된 브랜치 모델입니다. 이는 트렁크 기반 개발이 반대하는 주요 브랜치 모델입니다. 메인라인은 영원히 지속될 브랜치입니다&#10033;. 여기서 브랜치들이 형성되어 팀들이 개발 작업을 수행합니다. 그 작업이 완료되면 해당 브랜치에서 릴리스가 발생할 수 있고, 메인라인으로의 **큰** 병합이 있습니다. 릴리스로 가는 과정에서 브랜치가 동결될 수 있습니다.
 
-So here is the intention, with Mainline:
+메인라인의 의도는 다음과 같습니다:
 
 ![](mainline1.png)
 ([key](/key/))
 
-When bugs inevitably happen:
+버그가 필연적으로 발생할 때:
 
 ![](mainline2.png)
 ([key](/key/))
 
-Whenever there is a bug fix there has to be a merge down to the mainline afterward. There's no 'wrong' in this modified
-branch diagram, but you should be able to guess what the worst case branching/merging scenario is. In case you cannot:
+버그 수정이 있을 때마다 그 후에 메인라인으로의 병합이 있어야 합니다. 이 수정된 브랜치 다이어그램에는 '틀린' 것이 없지만, 최악의 경우 브랜치/병합 시나리오가 무엇인지 추측할 수 있어야 합니다. 추측할 수 없다면:
 
 ![](mainline3.png)
 ([key](/key/))
 
-**Merges for the above**
+**위의 경우 병합들**
 
-1. Release 1.1 team persuades the release 1.0 team to bring something back to Mainline early (and incomplete) before they cut their branch
-1. Release 1.1 team merges the release 1.0 work upon apparent completion
-1. Release 1.0 team merges post-release bug fixes back to Mainline, and cross their fingers that the 1.0 branch can truly die now
-1. Release 1.2 team persuades the release 1.1 team to bring something back to Mainline early (and incomplete) before they cut their branch
-1. Release 1.1 team merges from Mainline, to pick up #3
-1. Release 1.2 team merges the release 1.1 work upon apparent completion
-1. Release 1.1 team merges post-release bug fixes back to Mainline, and cross their fingers that the 1.0 branch can truly die now
-1. Release 1.2 team merges from Mainline, to pick up #7
+1. 릴리스 1.1 팀이 릴리스 1.0 팀에게 브랜치를 만들기 전에 무언가를 메인라인으로 일찍(그리고 불완전하게) 가져오도록 설득
+1. 릴리스 1.1 팀이 명백한 완료 시 릴리스 1.0 작업을 병합
+1. 릴리스 1.0 팀이 릴리스 후 버그 수정을 메인라인으로 다시 병합하고, 1.0 브랜치가 이제 진정으로 죽을 수 있기를 기대
+1. 릴리스 1.2 팀이 릴리스 1.1 팀에게 브랜치를 만들기 전에 무언가를 메인라인으로 일찍(그리고 불완전하게) 가져오도록 설득
+1. 릴리스 1.1 팀이 #3을 받기 위해 메인라인에서 병합
+1. 릴리스 1.2 팀이 명백한 완료 시 릴리스 1.1 작업을 병합
+1. 릴리스 1.1 팀이 릴리스 후 버그 수정을 메인라인으로 다시 병합하고, 1.0 브랜치가 이제 진정으로 죽을 수 있기를 기대
+1. 릴리스 1.2 팀이 #7을 받기 위해 메인라인에서 병합
 
-All of these compromises versus the planned "consecutive development of consecutive releases". In many cases, it is worse,
-particular when the numbers of developers go up.
+이 모든 것들은 계획된 "연속적 릴리스의 연속적 개발"에 대한 타협입니다. 많은 경우, 특히 개발자 수가 증가할 때 더 나빠집니다.
 
-One key thing to note, versus Trunk-Based Development, teams doing the Mainline branching model, almost never do cherry
-pick merges for any reason. Instead, they are doing a "merge everything which is not merged already" kind of merge.
-Minimalistically the VCS they are using should have "merge point tracking". At the high end, that should include
-"record only" merges, and normal merges even after that.
+트렁크 기반 개발과 비교하여 주목할 점은, 메인라인 브랜치 모델을 사용하는 팀들은 어떤 이유로든 체리픽 병합을 거의 하지 않는다는 것입니다. 대신 "아직 병합되지 않은 모든 것을 병합"하는 종류의 병합을 수행합니다. 최소한 그들이 사용하는 VCS는 "병합 지점 추적"을 가져야 합니다. 상위 수준에서는 "기록만" 병합과 그 후에도 일반 병합을 포함해야 합니다.
 
-&#10033; Companies that choose 'Mainline' wither and die, we claim, so there is no forever.
+&#10033; '메인라인'을 선택하는 회사들은 시들어 죽는다고 우리는 주장하므로, 영원은 없습니다.
 
-#### Merges
+#### 병합
 
-After the release, the code will be merged back en masse to the mainline. Those
-merges may be hard and lengthy. It could be that the team **took merges from** mainline part way through the project. It
-could also be that the team **pushed merges to** mainline part way through the project.
+릴리스 후에 코드는 메인라인으로 대량으로 다시 병합될 것입니다. 이러한 병합은 어렵고 길 수 있습니다. 팀이 프로젝트 중간에 메인라인에서 **병합을 가져왔을** 수도 있습니다. 또한 팀이 프로젝트 중간에 메인라인으로 **병합을 푸시했을** 수도 있습니다.
 
-#### How many branches?
+#### 얼마나 많은 브랜치?
 
-We've just described a two branch model - the mainline and a project branch. It could be that the application in
-question has more that one project in flight at any one time. That would mean more than one project branch, and that
-creates pressure for more intermediate merges, and consequentially greater merge difficulty.
+우리는 방금 두 브랜치 모델 - 메인라인과 프로젝트 브랜치를 설명했습니다. 해당 애플리케이션이 한 번에 하나 이상의 프로젝트를 진행 중일 수 있습니다. 이는 하나 이상의 프로젝트 브랜치를 의미하며, 이는 더 많은 중간 병합에 대한 압력을 만들고, 결과적으로 더 큰 병합 어려움을 만듭니다.
 
-#### Always release ready?
+#### 항상 릴리스 준비가 되어 있는가?
 
-Not on your life! Planned work needs to complete, with estimates guiding when that will be. Defects need to be
-eliminated, formal testing phases need to kick in. Here we take the first branch diagram, and overlay red and orange
-and green to show known build-breaks, build passes missing automated tests will not catch hidden defects,
-and green for could go live. At least for the worst performing with missing or ineffectual automated
-testing run in the CI pipelines:
+절대 아닙니다! 계획된 작업이 완료되어야 하고, 언제 그럴지 추정치가 안내해야 합니다. 결함이 제거되어야 하고, 공식적인 테스트 단계가 시작되어야 합니다. 여기서 우리는 첫 번째 브랜치 다이어그램을 가져와서 빨강, 주황, 녹색을 덧씌워서 알려진 빌드 실패, 자동화된 테스트가 숨겨진 결함을 잡지 못할 빌드 통과, 그리고 라이브로 갈 수 있는 녹색을 보여줍니다. 적어도 CI 파이프라인에서 자동화된 테스트가 누락되거나 비효과적인 최악의 수행에 대해서는:
 
 ![](mainline4.png)
 ([key](/key/))
 
-### Cascade
+### 캐스케이드
 
-Cascade is incompatible with Trunk-Based Development - do not do this.
+캐스케이드는 트렁크 기반 개발과 호환되지 않습니다 - 이렇게 하지 마세요.
 
-The idea is that each release has its own branch and that each release team merges from the 'upstream' branch daily.
-They only do so if the CI server says the build is green for the upstream, of course.
+아이디어는 각 릴리스가 자체 브랜치를 가지고 각 릴리스 팀이 '업스트림' 브랜치에서 매일 병합한다는 것입니다. 물론 CI 서버가 업스트림에 대해 빌드가 녹색이라고 말하는 경우에만 그렇게 합니다.
 
 ![](cascade1.png)
 ([key](/key/))
 
-Problems compound with this model, the more releases being juggled concurrently there are. An upstream butterfly is
-a downstream Tsunami of unmergability. Downstream merges begin to get skipped, or abandoned. Or the merge works, but the
-code is not right so there is some in-branch fixing, which is not applicable to upstream. Here's the reality (breakages
-overlaid again):
+이 모델에서는 동시에 처리되는 릴리스가 많을수록 문제가 복합적으로 발생합니다. 업스트림의 나비 효과는 다운스트림의 병합 불가능성 쓰나미입니다. 다운스트림 병합이 건너뛰어지거나 포기되기 시작합니다. 또는 병합은 작동하지만 코드가 올바르지 않아서 브랜치 내에서 수정이 일어나는데, 이는 업스트림에 적용되지 않습니다. 현실은 다음과 같습니다(다시 오버레이된 파손):
 
 ![](cascade2.png)
 ([key](/key/))
 
-Remember, the merges are never cherry-picks in this model - they are sweeps of everything
-not merged yet (or up to an chosen commit number in order to make it more bite-sized).
+기억하세요, 이 모델에서 병합은 절대 체리픽이 아닙니다 - 아직 병합되지 않은 모든 것의 일괄 처리입니다(또는 더 관리하기 쉽게 만들기 위해 선택된 커밋 번호까지).
 
-Of course only larger organizations have to worry
-about the [concurrent development of consecutive releases](/concurrent-development-of-consecutive-releases/), and many
-would argue that the application is too large anyway (and that microservices are the solution).
+물론 더 큰 조직만이 [연속적 릴리스의 동시 개발](/concurrent-development-of-consecutive-releases/)에 대해 걱정해야 하고, 많은 사람들이 애플리케이션이 어차피 너무 크다고 주장할 것입니다(그리고 마이크로서비스가 해결책이라고).
 
-## CI (dis)proof of your branching model
+## 브랜치 모델의 CI (반)증명
 
-Here's an idea. Configure your CI Server to focus on every branch, regardless of branching model. Specifically to do
-per-commit builds, and do that speculative merge analysis described in [game changers](/game-changers/index.html#snap-ci-s-per-commit-speculative-mergeability-analysis-2013).
+아이디어가 하나 있습니다. 브랜치 모델에 관계없이 모든 브랜치에 집중하도록 CI 서버를 구성하세요. 특히 커밋별 빌드를 수행하고, [게임 체인저](/game-changers/index.html#snap-ci-s-per-commit-speculative-mergeability-analysis-2013)에서 설명된 추측적 병합 분석을 수행하세요.
 
-If everything is green everywhere, then you're in a position to always be release ready, but very few teams are going
-to see green instead of red for this CI server enthusiasm
+모든 곳에서 모든 것이 녹색이라면, 항상 릴리스 준비가 된 위치에 있는 것이지만, 이 CI 서버 열정에 대해 빨간색 대신 녹색을 보게 될 팀은 매우 적을 것입니다
 
 # References elsewhere
 

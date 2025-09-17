@@ -1,143 +1,88 @@
 ---
 date: 2016-03-01T20:08:11+01:00
-title: Version control system features
+title: 버전 제어 시스템 기능
 weight: 31
 ---
 
-**Desirable VCS features, that is**
+**바람직한 VCS 기능들**
 
-To great degree, Trunk-Based Development is possible on any Version Control System (VCS) that does atomic commits (spoiler: all do 
-that came after CVS).  Productivity and governance are what divides them, though.
+원자적 커밋(atomic commits)을 지원하는 모든 버전 제어 시스템(VCS)에서 Trunk-Based Development는 상당히 가능합니다 (스포일러: CVS 이후 나온 모든 시스템이 지원합니다). 하지만 생산성과 거버넌스가 이들을 구분하는 요소입니다.
 
-## Productivity
+## 생산성
 
-It turns out there are many 
-productivity related reasons that teams quit one technology and go to another. It does not matter whether the tool is a commercial
-or an open source one. At least to its end users it does not.
+팀들이 한 기술을 버리고 다른 기술로 이동하는 생산성 관련 이유들이 많다는 것이 밝혀졌습니다. 도구가 상용인지 오픈소스인지는 중요하지 않습니다. 적어도 최종 사용자에게는 그렇습니다.
 
-By speed we mean two things primarily:
+속도라고 할 때 주로 두 가지를 의미합니다:
 
-1. The speed at which we can pull/update/sync changes out of a remote server repository
-2. The speed at which we can commit/push changes back to that remote server
+1. 원격 서버 리포지터리에서 변경사항을 pull/update/sync로 가져오는 속도
+2. 해당 원격 서버에 변경사항을 commit/push로 되돌려 보내는 속도
 
-And three other secondary things that support little and often:
+그리고 자주 조금씩(little and often)을 지원하는 세 가지 부차적인 요소들:
 
-1. Advanced Merging
-2. Code Review
-3. Continuous Integration
+1. 고급 병합(Advanced Merging)
+2. 코드 리뷰(Code Review)
+3. 지속적 통합(Continuous Integration)
 
-### Pull/update/sync speed
+### Pull/update/sync 속도
 
-If you have at least once done a checkout of the source of the project, any subsequent pull/update/sync is going to bring down 
-differences from the previous checkout or update.  If you do two updates back to back quickly, the second one is likely to bring 
-down nothing.  The time taken for the version control tool to determine that nothing is due from the remote main 
-repository is the biggest clue as to how intrinsically fast it is. 
+프로젝트 소스를 한 번이라도 체크아웃했다면, 이후의 모든 pull/update/sync는 이전 체크아웃이나 업데이트와의 차이점만 가져올 것입니다. 연속으로 두 번의 업데이트를 빠르게 수행하면, 두 번째는 아무것도 가져오지 않을 가능성이 높습니다. 버전 제어 도구가 원격 메인 리포지터리에서 가져올 것이 없다는 것을 판단하는 데 걸리는 시간이 본질적으로 얼마나 빠른지를 보여주는 가장 큰 단서입니다.
 
-Technologies that only keep head revision on the checkout, ordinarily have to walk the entire directory structure 
-looking for changed files and do handshaking to the server for each one. That is definitely Subversion and its predecessor CVS. 
-Batching of those exchanges speeds it up, but there is still a slowdown related to the breadth and depth of the source
-tree. Perforce makes the operation faster because the server-side is poised for the sync operation at all times, by 
-keeping your tree and which revision you have for each file in RAM. It does this at the cost of maintaining read-only
-bits for files (be sure and use an IDE that silently handles the Perforce interactions). Perforce can effectively be much
-faster for this back-to-back pull/update/sync test of speed because it kinda already knows the answer to the question.
+체크아웃 시 헤드 리비전만 유지하는 기술들은 일반적으로 전체 디렉터리 구조를 탐색하여 변경된 파일을 찾고 각각에 대해 서버와 핸드셰이킹을 해야 합니다. 이는 확실히 Subversion과 그 전신인 CVS에 해당됩니다. 이러한 교환을 배치 처리하면 속도가 향상되지만, 소스 트리의 폭과 깊이와 관련된 속도 저하는 여전히 남아있습니다. Perforce는 트리와 각 파일에 대한 리비전 정보를 RAM에 보관하여 서버 측이 항상 동기화 작업에 준비된 상태를 유지함으로써 작업을 더 빠르게 만듭니다. 이는 파일의 읽기 전용 비트를 유지하는 비용으로 이루어집니다 (Perforce 상호작용을 자동으로 처리하는 IDE를 사용해야 합니다). Perforce는 질문에 대한 답을 이미 알고 있기 때문에 이러한 연속적인 pull/update/sync 속도 테스트에서 효과적으로 훨씬 빠를 수 있습니다.
 
-CVS, Subversion and Perforce offer you the choice of checking out a subdirectory. In a monorepo situation, you would 
-consider that a nice feature. At least if you've recursively laid out services and applications within the trunk.
+CVS, Subversion, Perforce는 하위 디렉터리를 체크아웃할 수 있는 선택권을 제공합니다. monorepo 상황에서는 이를 좋은 기능으로 간주할 것입니다. 적어도 trunk 내에 서비스와 애플리케이션을 재귀적으로 배치했다면 말입니다.
 
-Git and Mercurial have a single point of checkout (Git's 'clone' operation) for the whole repository.  There are no sub-directory checkouts 
-for these two. All commits since that 
-last 'pull' will be pulled down. This happens before the directory walk to determine what has changed locally. As such, that 
-pull operation if very fast - there's no chit chat over the wire things, and the stuff on the server-side was already 
-zipped and pretty much ready for transfer. This will be the case even for situations where a particular 
-file has been changed a dozen times since you last pulled it down via a sync operation.  You might think 
-this is costly, but in practice, Git is incredibly fast.
+Git과 Mercurial은 전체 리포지터리에 대해 단일 체크아웃 지점(Git의 'clone' 작업)을 가집니다. 이 둘에는 하위 디렉터리 체크아웃이 없습니다. 마지막 'pull' 이후의 모든 커밋이 가져와집니다. 이는 로컬에서 무엇이 변경되었는지 판단하는 디렉터리 탐색 전에 발생합니다. 따라서 pull 작업은 매우 빠릅니다 - 네트워크상의 잡담이 없고, 서버 측의 내용은 이미 압축되어 전송 준비가 거의 완료된 상태입니다. 이는 특정 파일이 마지막 동기화 작업 이후 수십 번 변경된 상황에서도 마찬가지입니다. 이것이 비용이 많이 든다고 생각할 수 있지만, 실제로는 Git이 놀랍도록 빠릅니다.
 
-### Commit/push speed
+### Commit/push 속도
 
-Things are more equal here between the tools we highlight as viable.  
+여기서는 우리가 실용적이라고 강조하는 도구들 간에 상황이 더 균등합니다.
 
-Subversion and Perforce send up deltas of changed files to the server. Some directory walking can slow this down. There 
-is inevitably a lot of chit-chat on the wire for these operations. 
+Subversion과 Perforce는 변경된 파일의 델타를 서버로 전송합니다. 일부 디렉터리 탐색이 이를 느리게 만들 수 있습니다. 이러한 작업에는 필연적으로 네트워크상의 많은 대화가 있습니다.
 
-Git and Mercurial do the same, but before you push to the remote repo it will make you commit locally which is incredibly 
-fast. Before you push to the shared remote repository, these two will make you pull first.  
+Git과 Mercurial도 같은 방식이지만, 원격 저장소에 push하기 전에 로컬에서 커밋하도록 하는데, 이는 놀랍도록 빠릅니다. 공유 원격 리포지터리에 push하기 전에, 이 둘은 먼저 pull을 하도록 요구합니다.
 
-Perforce and Subversion will allow you to commit/push changes to the remote, without necessarily having the latest versions (and 
-incidentally all the intervening ones) locally first.  It will only allow that if there was no clash on the lines changed.
+Perforce와 Subversion은 최신 버전들(그리고 부수적으로 모든 중간 버전들)을 로컬에 먼저 갖지 않더라도 원격으로 변경사항을 commit/push하는 것을 허용합니다. 변경된 라인에 충돌이 없는 경우에만 허용됩니다.
 
-Perforce can cheat again, but taking advantage of the read-only bit, and therefore already knows which files definitely 
-have **not** changed between the remote main repo and local working copy. It still feels slower than it should be, though.  
+Perforce는 다시 읽기 전용 비트를 활용하여 속임수를 쓸 수 있으며, 따라서 원격 메인 저장소와 로컬 작업 복사본 간에 확실히 변경되지 **않은** 파일들을 이미 알고 있습니다. 하지만 여전히 예상보다 느리게 느껴집니다.  
 
-### Three-way merge tools
+### 3-way 병합 도구
 
-Developers (hopefully in pairs) are going to have to become skilled in arbitrating over merges for the commits they 
-are trying to promote to the remote trunk, as well as the changes they are updating from that it in the case that they 
-have work in progress in their working-copy. Trunk-Based Development teams, you see, are merging more often. Albeit 
-those are smaller merges, and they are implicitly merged to your working copy.
+개발자들은 (이상적으로는 페어로) 원격 트럭으로 승격시키려는 커밋의 병합을 중재하고, 작업 복사본에 진행 중인 작업이 있는 경우 그것으로부터 업데이트하는 변경사항에 대해서도 숙련되어야 합니다. Trunk-Based Development 팀들은 더 자주 병합합니다. 비록 그것들이 더 작은 병합이고, 작업 복사본에 암묵적으로 병합되긴 하지만 말입니다.
 
-Perforce's three-way merge tool (P4Merge) is good enough on its own to be attractive to teams using other VCS 
-technologies. For those other technologies, P4Merge  is just a config setting away from being usable.  
+Perforce의 3-way 병합 도구(P4Merge)는 그 자체로 다른 VCS 기술을 사용하는 팀들에게 매력적일 정도로 충분히 좋습니다. 다른 기술들의 경우, P4Merge는 단지 설정 변경만으로도 사용할 수 있습니다.
 
-Semantic merge is the next step up in the science of source-control. See [Plastic SCM](/vcs-choices/index.html#plasticscm).
+시맨틱 병합(Semantic merge)은 소스 제어 과학의 다음 단계입니다. [Plastic SCM](/vcs-choices/index.html#plasticscm)을 참조하세요.
 
-### Code Review
+### 코드 리뷰
 
-Integrated code review turned out to to be the killer feature of VCS tools. This should have been clear from the moment Mondrian
-was unveiled by Guido van Rossum (Mr. Python) in a [publicized Google 'tech talk' in 2006](https://www.youtube.com/watch?v=sMql3Di4Kgc). It delivered pre-commit
-code reviews to developers and gamified the activity of code review to some degree. Google was
-using Perforce back then (they changed to an in-house technology in 2012), and it did not have code review built in, so 
-they had to make Mondrian (which was the final form of years of intermediate deliverables for the same). Thus
-Mondrian being created tightly coupled code review to the hourly activities of developers on the trunk. 
+통합된 코드 리뷰는 VCS 도구의 킬러 기능임이 밝혀졌습니다. 이는 Guido van Rossum(Python의 아버지)이 [공개된 Google '기술 강연'에서 2006년](https://www.youtube.com/watch?v=sMql3Di4Kgc) Mondrian을 공개한 순간부터 명확했어야 했습니다. 이는 개발자들에게 pre-commit 코드 리뷰를 제공하고 코드 리뷰 활동을 어느 정도 게임화했습니다. Google은 당시 Perforce를 사용하고 있었고(2012년에 인하우스 기술로 변경), 코드 리뷰가 내장되어 있지 않았기 때문에 Mondrian을 만들어야 했습니다(이는 동일한 목적을 위한 수년간의 중간 결과물들의 최종 형태였습니다). 따라서 Mondrian의 창조는 코드 리뷰를 trunk에서 작업하는 개발자들의 시간 단위 활동과 밀접하게 결합시켰습니다.
 
-GitHub (not Git) was next for the non-Google dev world with a built-in code-review tool (and workflow). Again this was 
-effectively pre-commit - or at least commit to the main.
+GitHub(Git이 아닌)은 내장된 코드 리뷰 도구(및 워크플로)를 가진 비-Google 개발 세계의 다음 주자였습니다. 이 역시 효과적으로 pre-commit - 또는 적어도 메인으로의 커밋이었습니다.
 
-There were (and are) other technologies for code review such as Crucible (Atlassian), UpSource (JetBrains), Gerrit, 
-Phabricator, but integration into a platform experience is key.  GitLab and RhodeCode are emerging platforms.
+Crucible (Atlassian), UpSource (JetBrains), Gerrit, Phabricator와 같은 코드 리뷰를 위한 다른 기술들이 있었고(여전히 있습니다), 하지만 플랫폼 경험으로의 통합이 핵심입니다. GitLab과 RhodeCode는 새롭게 떠오르는 플랫폼들입니다.
 
-Read more in [Game Changers - Google's Mondrian](/game-changers/#googles-internal-devops-2006-onwards) and 
-[Game Changers - GitHub's Pull Requests](/game-changers/#githubs-entire-initial-platform-2008).
+자세한 내용은 [Game Changers - Google's Mondrian](/game-changers/#googles-internal-devops-2006-onwards)과 [Game Changers - GitHub's Pull Requests](/game-changers/#githubs-entire-initial-platform-2008)에서 읽어보세요.
 
-### Continuous Integration testing
+### 지속적 통합 테스팅
 
-This goes hand in hand with the Code Review capability. CI Servers kick in for commits are pushed up code review branches, 
-or at least against change sets that are entering code review and validate them. The regular build, and maybe some 
-additional steps are executed against them and the results of those made available to code reviewers, Facebook has a 
-Service Level Agreement to have those complete ten minutes after the commit has been placed in the 'needs code review'
-queue.
+이는 코드 리뷰 기능과 밀접한 관련이 있습니다. CI 서버들은 코드 리뷰 브랜치에 커밋이 푸시되거나, 적어도 코드 리뷰에 들어가는 변경 세트에 대해 시작되어 이를 검증합니다. 정규 빌드와 아마도 몇 가지 추가 단계들이 이들에 대해 실행되고 그 결과가 코드 리뷰어들에게 제공됩니다. Facebook은 커밋이 '코드 리뷰 필요' 큐에 배치된 후 10분 이내에 이들이 완료되도록 하는 서비스 레벨 어그리먼트를 가지고 있습니다.
 
-The reality of VCS platforms today is that they only provided hooks (web-hooks most likely) into other CI servers. The
-best combinations of VCS platform and CI server do so for any of the branches in play, including code-review branches 
-(forks).
+오늘날 VCS 플랫폼들의 현실은 다른 CI 서버들로의 훅(웹훅일 가능성이 높음)만 제공한다는 것입니다. VCS 플랫폼과 CI 서버의 최고 조합은 코드 리뷰 브랜치(포크)를 포함하여 플레이 중인 모든 브랜치에 대해 이를 수행합니다.
 
-## Governance
+## 거버넌스
 
-It turns out that enterprises like the ability to carve up permissions, and set read and write permissions throughout
-their repositories.
+기업들은 권한을 세분화하고 리포지터리 전체에 읽기 및 쓰기 권한을 설정할 수 있는 능력을 좋아한다는 것이 밝혀졌습니다.
 
-### fine grained permissions
+### 세밀한 권한 제어
 
-All VCS usages need users accounts to be able to accept changes back, even if they don't all require accounts in order
-to be able to read. In the enterprise user accounts will be required to be able to read too.
+모든 VCS 사용에서는 변경사항을 받아들이기 위해 사용자 계정이 필요하며, 읽기를 위해서는 모두 계정이 필요하지 않더라도 말입니다. 기업 환경에서는 읽기를 위해서도 사용자 계정이 필요할 것입니다.
 
-The larger the enterprise the more likely it will be that they have permissions carved up in more fine grained ways.
-For example "can commit to the trunk, but cannot create release branches" will be common for Trunk-Based Development
-teams that make release branches.  Not all VCS technologies support that. Git, for example, does not, but some of the 
-portal experiences around it, add the feature. In reality, though, you cannot stop people from making branches in a DVCS,
-but you can prevent them from pushing them to the shared repository.
+기업이 클수록 더 세밀한 방식으로 권한을 분할할 가능성이 높습니다. 예를 들어 "trunk에는 커밋할 수 있지만 릴리스 브랜치는 생성할 수 없음"은 릴리스 브랜치를 만드는 Trunk-Based Development 팀에게 일반적일 것입니다. 모든 VCS 기술이 이를 지원하지는 않습니다. 예를 들어 Git은 지원하지 않지만, 그 주변의 일부 포털 경험들이 이 기능을 추가합니다. 하지만 실제로는 DVCS에서 사람들이 브랜치를 만드는 것을 막을 수는 없지만, 공유 리포지터리에 푸시하는 것은 막을 수 있습니다.
 
-Deeper still, some enterprises will want to set permissions down the directory level within a branch within a repository.
-This could be as simple as a gate, to ensure that process is adhered to around checkins, but could also be to guard
-some secrets in a Monorepo implementation. That last is counter to some of the "common code ownership" ideals of
-modern software engineering though.
+더 깊이 들어가면, 일부 기업들은 리포지터리 내 브랜치 내의 디렉터리 수준까지 권한을 설정하기를 원할 것입니다. 이는 체크인 주변의 프로세스가 준수되도록 하는 간단한 게이트일 수도 있지만, Monorepo 구현에서 일부 비밀을 보호하는 것일 수도 있습니다. 마지막 것은 현대 소프트웨어 엔지니어링의 "공통 코드 소유권" 이상과는 상반됩니다.
 
-### Size / Scale
+### 크기 / 규모
 
-Many teams, particularly those with Monorepo configurations or large binary files (like Games companies), want to have 
-limitless server-side storage for their repository.  Git and Mercurial are inching towards bigger and bigger 
-capacity, but there are still a few snafus to work through - how to cleanly/safely reduce the size of the client side clone
-history (while still being able to push changes back to the server) is a challenge.
+많은 팀들, 특히 Monorepo 구성이나 대용량 바이너리 파일(게임 회사 등)을 가진 팀들은 리포지터리에 대한 무제한 서버 측 저장소를 원합니다. Git과 Mercurial은 점점 더 큰 용량을 향해 나아가고 있지만, 여전히 해결해야 할 몇 가지 문제들이 있습니다 - 클라이언트 측 클론 히스토리의 크기를 깨끗하고 안전하게 줄이는 방법(여전히 서버에 변경사항을 다시 푸시할 수 있으면서)은 도전과제입니다.
 
-Microsoft released Git Virtual File System (~~GitVFS~~ ~~GVFS~~ VFS for Git{{< ext url="https://github.com/Microsoft/VFSForGit" >}} - Windows only) in early 2017, to layer on some of the things they had 
-become used to in the in-house recompilation of Perforce (SourceDepot - used from 1998 to 201x), as well as native VCS 
-of their commercial offering Team Foundation Server (TFS).
+Microsoft는 2017년 초에 Git Virtual File System (~~GitVFS~~ ~~GVFS~~ VFS for Git{{< ext url="https://github.com/Microsoft/VFSForGit" >}} - Windows 전용)을 출시했는데, 이는 Perforce의 인하우스 재컴파일(SourceDepot - 1998년부터 201x년까지 사용)에서 익숙해진 것들과 그들의 상용 제품인 Team Foundation Server (TFS)의 네이티브 VCS에서 사용했던 것들을 레이어로 추가한 것입니다.

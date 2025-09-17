@@ -1,151 +1,146 @@
 ---
 date: 2016-06-03T20:10:46+01:00
-title: Short-Lived Feature Branches
+title: 단기 기능 브랜치
 weight: 63
 ---
 
 <!-- sdfsdfsd -->
 
-This branching model was facilitated with the advent of very lightweight branching that came with Git and Mercurial
-in the mid-2000's, though there is evidence that Google were effectively doing the same in their Monorepo for some years before.
+이 브랜치 모델은 2000년대 중반 Git과 Mercurial에서 도입된 매우 가벼운 브랜치의 출현으로 촉진되었지만, Google이 그 몇 년 전부터 Monorepo에서 효과적으로 동일한 작업을 수행했다는 증거가 있습니다.
 
-Either as branching directly off main, or in a fork of the whole repository. These branches are destined to come
-back as "pull requests" into the main/trunk.
+메인에서 직접 브랜치하거나 전체 리포지토리의 포크로 작업할 수 있습니다. 이러한 브랜치들은 메인/트럼크로 "풀 리퀘스트"로 돌아오도록 운명지어져 있습니다.
 
 <!-- wrweresd -->
 
-With the Pull Request (and code review) advance, the cut-off point for team sizes that graduated from "direct to the trunk" to short-lived feature branches moved lower.
-While it was up to 100 before Git's lightweight branching, it is now up to 15 people. With 16 or more, the team is more
-productive with short-lived feature branches, and corresponding CI daemons verifying those in advance of
-commits landing in the trunk. 
+풀 리퀘스트(그리고 코드 리뷰)의 발전과 함께, "트럼크 직접" 방식에서 단기 기능 브랜치로 졸업하는 팀 크기의 임계점이 낮아졌습니다.
+Git의 가벼운 브랜치 이전에는 최대 100명이었지만, 이제는 최대 15명입니다. 16명 이상에서는 팀이
+단기 기능 브랜치와 커밋이 트럼크에 착륙하기 전에 이를 사전에 검증하는 해당 CI 데몬을 사용할 때
+더 생산적입니다. 
 
-One key rule is the length of life of the branch before it gets merged and deleted. Simply put, the branch
-should only last a couple of days. Any longer than two
-days, and there is a risk of the branch becoming a long-lived feature branch (the antithesis of trunk-based development).
+한 가지 핵심 규칙은 브랜치가 병합되고 삭제되기 전까지의 수명 길이입니다. 간단히 말해서, 브랜치는
+며칠만 지속되어야 합니다. 이틀보다
+오래 지속되면 브랜치가 장기 기능 브랜치(트럼크 기반 개발의 정반대)가 될 위험이 있습니다.
 
-Of course, bug fixes are not features as such, but the "short-lived feature branches" means them too. Perhaps "short-lived change branches" means both, but we're stuck with the features name by now. 
+물론 버그 수정은 그 자체로는 기능이 아니지만, "단기 기능 브랜치"는 이것들도 의미합니다. "단기 변경 브랜치"가 둘 다를 의미할 수도 있지만, 이제는 기능이라는 이름에 갇혀 있습니다. 
 
 <!-- sdwerfhfsdfsd -->
 
-Another key rule is how many developers are allowed congregate on a short-lived feature branch. Another simple answer:
-the developer count should stay at one (or two if pair-programming). These short-lived feature branches are not shared
-within a team for general development activity. They may be shared for the purposes of code review, but that is entirely
-different to writing production code and tests.
+또 다른 핵심 규칙은 단기 기능 브랜치에 몇 명의 개발자가 모이는 것이 허용되는지입니다. 또 다른 간단한 답:
+개발자 수는 한 명(또는 페어 프로그래밍인 경우 두 명)으로 유지되어야 합니다. 이러한 단기 기능 브랜치는 팀 내에서
+일반적인 개발 활동을 위해 공유되지 않습니다. 코드 리뷰 목적으로는 공유될 수 있지만, 이는
+프로덕션 코드와 테스트를 작성하는 것과는 완전히 다릅니다.
 
 <!-- hrhykj -->
 
 ![](/5-min-overview/trunk_pr.png)
 
-Sometimes the community calls these 'task' or 'topic' branches, instead of long-lived feature branch.
+때로는 커뮤니티에서 이것들을 장기 기능 브랜치 대신 'task' 또는 'topic' 브랜치라고 부릅니다.
 
 ## Merge directionality
 
-Short-lived feature branches are real branches and merge is a first class concept. In the run-up to completing work
-on the short-lived feature branch, you will need to bring it up to date with main (trunk). That is an effective
-merge whichever way you do it. Look at the branch at this moment, it may appear to be much younger than it was
-before that operation. The changes have to now go back to main (trunk) in another merge operation. In GitHub, for
-'pull requests' (or equivalent in other platforms), the user interface may handle that last merged back for you, and even
-go as far as to delete the short-lived feature branch.
+단기 기능 브랜치는 실제 브랜치이며 병합은 일급 개념입니다. 단기 기능 브랜치에서의 작업 완료를 준비하는
+과정에서 브랜치를 메인(트럼크)과 동기화해야 합니다. 어떤 방식으로 하든 이는 효과적인
+병합입니다. 이 순간 브랜치를 보면, 그 작업 이전보다 훨씬 어려 보일 수 있습니다.
+이제 변경사항들은 또 다른 병합 작업으로 메인(트럼크)으로 다시 돌아가야 합니다. GitHub에서는
+'풀 리퀘스트'(또는 다른 플랫폼의 동등한 기능)에 대해 사용자 인터페이스가 마지막 병합을 대신 처리해주고,
+단기 기능 브랜치를 삭제하는 과정까지 수행해줄 수 있습니다.
 
 <!-- rteghfhj -->
 
-To recap: merges to the short-lived feature branch are allowed to bring it closer to HEAD of main (trunk). Merges
-to main (trunk) are allowed only as part of closing out the short-lived feature branch (and just before deleting it).
+요약하면: 단기 기능 브랜치로의 병합은 브랜치를 메인(트러크)의 HEAD에 더 가깍게 가져오기 위해 허용됩니다. 메인(트러크)으로의 병합은
+단기 기능 브랜치를 마무리하는 과정(그리고 삭제하기 직전)의 일부로서만 허용됩니다.
 
 <!-- rteyyrt -->
 
 ## Two developers concurrently doing short-lived feature branches
 
-Say two features are being worked on concurrently: features X and Y. Both will take a day to complete, and two developers are
-working independently on them. Or four developers if pair-programming is that team's way.  The reality of the merge back to
-main/trunk, before the deletion of the short-lived feature branch, is that a merge of changes **from** main/trunk
-is often needed, before the merge **to** main/trunk.
+두 개의 기능이 동시에 작업되고 있다고 가정해보겠습니다: 기능 X와 Y. 둘 다 완료하는 데 하루가 걸리고, 두 명의 개발자가
+독립적으로 작업하고 있습니다. 또는 해당 팀의 방식이 페어 프로그래밍이라면 네 명의 개발자입니다. 단기 기능 브랜치를 삭제하기 전에 메인/트러크로 다시 병합하는
+현실은 메인/트럿크**로**의 병합 전에 메인/트럿크**로부터**의 변경사항 병합이
+종종 필요하다는 것입니다.
 
 ![](slfb_pull-push.png)
 
-Workflows include:
+워크플로우에는 다음이 포함됩니다:
 
-* Attempt to merge to main/trunk and if that's blocked do a merge/pull from main/trunk before attempting the push again.
-* Do a speculative main/pull from main/trunk before attempting any push to main/trunk.
+* 메인/트럿크로 병합을 시도하고 차단되면 다시 푸시를 시도하기 전에 메인/트럿크로부터 병합/풀을 수행합니다.
+* 메인/트럿크로의 푸시를 시도하기 전에 메인/트럿크로부터 추측성 메인/풀을 수행합니다.
 
 <!-- dwewrerg -->
 
-The latter leaves no trace if there's nothing to merge in from the other branch.
+후자는 다른 브랜치에서 병합할 것이 없으면 흔적을 남기지 않습니다.
 
 ### Workstations included
 
-Really though Developers work on their own workstations. That is both for their "working copy" as well as their local Git clones complete with branches:
+실제로는 개발자들이 자신의 워크스테이션에서 작업합니다. 이는 그들의 "작업 복사본"과 브랜치로 완성된 로컬 Git 클론 모두에 해당합니다:
 
 ![](slfb_working-copy.png)
 
 <!-- fhtytrerwe -->
 
-The white dots are just general development work (save files from the IDE), and the green dot is the same but validated by a local  build that passes and a maybe a local commit.
+흰색 점들은 일반적인 개발 작업(IDE에서 파일 저장)이고, 녹색 점은 동일하지만 통과하는 로컬 빌드와 아마도 로컬 커밋으로 검증된 것입니다.
 
-While each developer works, they maintain a local clone of the main/trunk and their own short-lived feature branch only.
-Indeed for a period of time, their short-lived feature branch may not yet exist in the shared origin repo.
+각 개발자가 작업하는 동안, 그들은 메인/트럿크의 로컬 클론과 자신만의 단기 기능 브랜치만을 유지합니다.
+실제로 한 기간 동안 그들의 단기 기능 브랜치는 아직 공유 원본 리포에 존재하지 않을 수도 있습니다.
 
 
 <!-- qetgrth -->
 
 ## Personal preferences
 
-At some point, the short-lived feature branch has to be brought right up to date with main (trunk) in a merge
-operation before the result being merged back to trunk (and the branch deleted). There are a number of approaches
-for this, and while teams may have a policy, some teams leave it to personal preference for the developer. 
+어느 시점에서 단기 기능 브랜치는 결과가 트럿크로 다시 병합되기 전(그리고 브랜치가 삭제되기 전)에 병합
+작업을 통해 메인(트럿크)과 완전히 동기화되어야 합니다. 이를 위한 여러 접근 방식이 있으며,
+팀이 정책을 가지고 있을 수도 있지만, 일부 팀은 개발자의 개인적 선호도에 맡기기도 합니다. 
 
 ### Git stash
 
-Some people do `git stash` before `git pull` before `git stash pop`. There's a chance that when you `pop` your
-working copy may be in a merge clash situation that has to be resolved before you progress. This way will always
-result in your change being a single commit, at the HEAD of the branch (as Subversion would always do).
+어떤 사람들은 `git pull` 전에 `git stash`를 하고 그 다음 `git stash pop`을 합니다. `pop`을 할 때 작업 복사본이
+진행하기 전에 해결해야 하는 병합 충돌 상황에 있을 가능성이 있습니다. 이 방법은 항상
+변경사항이 브랜치의 HEAD에서 단일 커밋이 되는 결과를 가져옵니다(Subversion이 항상 하는 것처럼).
 
 <!-- werregg -->
 
 ### Git rebase
 
-Some people do `git rebase`. Refer to a well written Atlassian document on this {{< ext url="https://www.atlassian.com/git/tutorials/merging-vs-rebasing" >}} as well as one from ThoughtBot {{< ext url="https://robots.thoughtbot.com/git-interactive-rebase-squash-amend-rewriting-history" >}} that talks about `squash` too.  Even with this model,
-you may encounter a merge clash, and have to resolve that locally before you can push the result anywhere, or do
-further merges (to `main` hopefully).
+어떤 사람들은 `git rebase`를 합니다. 이에 대한 Atlassian의 잘 작성된 문서 {{< ext url="https://www.atlassian.com/git/tutorials/merging-vs-rebasing" >}}와 `squash`에 대해서도 이야기하는 ThoughtBot의 문서 {{< ext url="https://robots.thoughtbot.com/git-interactive-rebase-squash-amend-rewriting-history" >}}를 참조하십시오. 이 모델에서도
+병합 충돌을 만날 수 있으며, 결과를 어디든 푸시하거나 추가 병합(`main`에 하기를 바라지만)을 하기 전에
+로컬에서 해결해야 합니다.
 
 <!-- wqwedsfsg -->
 
 ## Pitfalls
 
-Working towards a pull request can sometimes make you look past the power of streaming a series of small commits into trunk for 
-the benefit of all. High-throughput XP teams from the end of the 90's onward would stream tens of commits a day (per pair) 
-into the trunk. Each commit would be an incremental step forward and able to go live as is, were the team to change plans
-to do so.  A mistake in thinking for this way of working, is one pull-request for one Agile story/card (and no more). Getting 
-out of that mind trap would be to practice (say) a pull-request for refactoring and see that integrated/merged into the trunk,
-then a pull-request for a piece of new functionality (and integrated into trunk), then perhaps another refactoring (trunk 
-integrated again). And for those three pull-requests they shared the same Story/card association, but perhaps had different 
-short-lived branch names - each of which was deleted after merge/integration.
+풀 리퀘스트를 위해 작업하는 것은 때로는 모든 사람의 이익을 위해 작은 커밋들의 시리즈를 트럭으로 스트리밍하는 힘을 간과하게
+만들 수 있습니다. 90년대 말부터의 고처리량 XP 팀들은 하루에 수십 개의 커밋(페어당)을
+트럭으로 스트리밍했습니다. 각 커밋은 점진적인 전진 단계였고, 팀이 계획을 변경하기로 한다면 그대로 라이브로 배포될 수 있었습니다.
+이러한 작업 방식에서 사고의 실수는 하나의 애자일 스토리/카드에 대해 하나의 풀 리퀘스트(그리고 그 이상은 없음)라는 것입니다. 이러한 사고의 함정에서 벗어나는 방법은 (예를 들어) 리팩토링에 대한 풀 리퀘스트를 연습하고 이것이 트럭에 통합/병합되는 것을 보고,
+그 다음 새로운 기능의 일부에 대한 풀 리퀘스트(그리고 트럭에 통합), 그리고 아마도 또 다른 리팩토링(트럭에 다시 통합)을 하는 것입니다. 그리고 이 세 개의 풀 리퀘스트들은 동일한 스토리/카드 연관성을 공유하지만, 아마도 다른 단기 브랜치 이름을 가지고 있었을 것이며 - 각각은 병합/통합 후 삭제되었을 것입니다.
 
 ## Breaking the contract
 
 ![](slfb_bad_sharing.png)
 
-If you merged the part-complete short-lived feature branches to anywhere else, then you have broken the
-contract of trunk-based development. For short-lived feature branches, these are **not** allowed:
+만약 완성되지 않은 단기 기능 브랜치를 다른 곳으로 병합했다면, 트럭 기반 개발의
+계약을 위반한 것입니다. 단기 기능 브랜치에 대해 다음은 **허용되지 않습니다**:
 
 <!-- dgytjffdd -->
 
-1. intermediate merges to main (trunk) - at least where the commit was not able to go live on its own 
-2. merges (intermediate or not) to other people's short-lived feature branches
-3. merges (intermediate or not) to any release branches (if you have them)
-4. variations of #2 that are direct from/to the developers clone on their workstation
-5. other developers joining you on your short-lived feature branches - at least who are not your pair-programming partner.
+1. 메인(트럭)으로의 중간 병합 - 최소한 커밋이 자체적으로 라이브로 배포될 수 없는 경우
+2. 다른 사람의 단기 기능 브랜치로의 병합(중간이든 아니든)
+3. 모든 릴리스 브랜치로의 병합(중간이든 아니든)(만약 있다면)
+4. 개발자의 워크스테이션에 있는 클론에서/로 직접적인 #2의 변형
+5. 다른 개발자들이 당신의 단기 기능 브랜치에 참여하는 것 - 최소한 당신의 페어 프로그래밍 파트너가 아닌 경우.
 
 # Alternatives to short-lived feature branches
 
 <!-- qweqwgtht -->
 
-There is a more traditional alternative for smaller teams:
-[Committing straight to the trunk](/committing-straight-to-the-trunk/). Many people still prefer this way of working, and if the whole team can do it without blowing up the build server, then great job team.
+소규모 팀을 위한 보다 전통적인 대안이 있습니다:
+[트럭에 직접 커밋](/committing-straight-to-the-trunk/). 많은 사람들이 여전히 이러한 작업 방식을 선호하며, 전체 팀이 빌드 서버를 터트리지 않고 이를 수행할 수 있다면, 대단한 팀입니다.
 
-There is also the patch-review way of working that was outlined in Google's use of Mondrian (2006), and consequentially delivered for non-Google teams with open source tools Gerrit and Rietveld (2007/8). 
+Google의 Mondrian 사용(2006)에서 개략적으로 설명되고, 결과적으로 오픈 소스 도구인 Gerrit과 Rietveld(2007/8)로 비-Google 팀들에게 제공된 패치-리뷰 작업 방식도 있습니다.
 
-These two alternatives, as well as short-lived feature branches are compared in [Styles and Trade-offs](/styles/). 
+이 두 가지 대안과 단기 기능 브랜치는 [스타일과 트레이드오프](/styles/)에서 비교됩니다. 
 
 # References elsewhere
 

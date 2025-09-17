@@ -1,88 +1,76 @@
 ---
 date: 2016-09-01T20:08:11+01:00
-title: You're doing it wrong
+title: 잘못 하고 계십니다
 weight: 91
 ---
 
 ## Merely naming a branch trunk.
 
-Say you are using Subversion, and you accepted its default directory design, when you made a new repository. That will
-give you 'trunk', 'tags' and 'branches' as directory names. The mere fact that you have a branch called trunk does not
-mean you are doing Trunk-Based Development. "We merge branches back to trunk often" can be heard a lot in the industry,
-and if you are grouping multiple developers on those branches or they are not deleted after a couple of days, then it is
-not the Trunk-Based Development branching model.
+서브버전을 사용하고 새 저장소를 만들 때 기본 디렉토리 설계를 받아들였다고 가정해보겠습니다. 그러면 디렉토리 이름으로 'trunk', 'tags', 'branches'를 갖게 됩니다.
+단순히 trunk라고 불리는 브랜치를 갖고 있다는 사실만으로는 트렁크 기반 개발을 하고 있다는 의미가 아닙니다.
+"우리는 브랜치를 자주 트렁크에 다시 병합한다"는 말을 업계에서 많이 들을 수 있는데, 해당 브랜치들에 여러 개발자가 그룹으로 있거나 며칠 후에 삭제되지 않는다면
+그것은 트렁크 기반 개발 브랜칭 모델이 아닙니다.
 
 ## Cherry-pick of bug fixes from release branches to the trunk
 
-All your developers are using a trunk and they are doing the right thing with respect to not breaking the build. Your release
-cadence is infrequent enough to allow you to cut a release branch on a just in time basis and then harden that in the run
-up to the actual release.
+모든 개발자가 트렁크를 사용하고 있고 빌드를 깨뜨리지 않는 것에 대해 올바른 일을 하고 있습니다. 릴리스 주기가 충분히 낮아서 적시에 릴리스 브랜치를 자르고
+실제 릴리스까지의 과정에서 그것을 강화할 수 있습니다.
 
-But, if you are fixing bugs on the release branch and merging them down to the trunk you are doing
-it wrong. There is a chance you might forget to merge it down, and then there is going to be a regression at the next
-release moment (fresh branch cut from the trunk). Then egg on face, and recriminations.
+하지만 릴리스 브랜치에서 버그를 수정하고 그것을 트렁크로 병합하고 있다면 잘못하고 있는 것입니다. 병합을 깜빡할 가능성이 있고,
+그러면 다음 릴리스 순간(트렁크에서 새로 자른 브랜치)에 회귀가 발생할 것입니다. 그러면 당황스럽고 비난이 따를 것입니다.
 
-Bugs should be reproduced and fixed on the trunk, and then **cherry-picked** to the release branch. A build should
-happen from that, a second confirmation that the issue has been remediated, and that deployment should go live (perhaps
-a point release).  If you can not reproduce bugs on the trunk (truly rare), then you have permission to go ahead and
-reproduce it on the release branch, fix it there, and merge back.
+버그는 트렁크에서 재현되고 수정되어야 하며, 그 다음 릴리스 브랜치로 **체리픽**되어야 합니다. 그것으로부터 빌드가 일어나야 하고,
+문제가 해결되었다는 두 번째 확인과 그 배포가 라이브로 가야 합니다(아마도 포인트 릴리스). 트렁크에서 버그를 재현할 수 없다면(정말 드문 일),
+릴리스 브랜치에서 재현하고 거기서 수정한 다음 다시 병합할 허가를 받습니다.
 
 ## Merging rather than cherry-pick to/from a release branch
 
-The developers cut a release branch because their release cadence is low, and they're hardening and certifying the release
-there. BUT in the days that lead up to the release, they are also doing general merges up to the release branch from
-the trunk. That is not right - it seems like they cut the branch on the wrong day. Maybe the business people on the team
-are pushing too hard to make a date.
+개발자들이 릴리스 주기가 낮아서 릴리스 브랜치를 자르고, 거기서 강화하고 인증하고 있습니다. 하지만 릴리스로 이어지는 날들에
+트렁크에서 릴리스 브랜치까지 일반적인 병합도 하고 있습니다. 이는 올바르지 않습니다 - 잘못된 날에 브랜치를 자른 것 같습니다.
+아마도 팀의 비즈니스 담당자들이 날짜를 맞추기 위해 너무 강하게 압박하고 있을 것입니다.
 
-Cherry-picking every commit since the branch-cut to the branch from the trunk is the same thing of course.
+브랜치 컷 이후 트렁크에서 브랜치로 모든 커밋을 체리픽하는 것은 물론 같은 일입니다.
 
 ## Duration of 'short-lived' feature branches
 
-The [short-lived feature branch](/short-lived-feature-branches/) should only last a day or two and never diverge from the trunk enough so that a
-merge back is problematic. After the seal of approval from code reviewers and CI
-daemons, it should be merged back into the trunk. It should be deleted, as proof of convergence.
-The developer in question may then go ahead and make the next short-lived feature branch for the next story/task they're doing.
+[단기 기능 브랜치](/short-lived-feature-branches/)는 하루나 이틀만 지속되어야 하며 다시 병합하는 것이 문제가 될 만큼 트렁크에서 충분히 분기되어서는 안 됩니다.
+코드 리뷰어와 CI 데몬의 승인 인증 후에 트렁크로 다시 병합되어야 합니다. 수렴의 증거로 삭제되어야 합니다.
+해당 개발자는 그 다음 하고 있는 다음 스토리/작업을 위해 다음 단기 기능 브랜치를 만들 수 있습니다.
 
 ## Numbers of developers on 'short-lived' feature branches
 
-If there is more that one developer (and the developer's pairing partner) on the same [short-lived feature branch](/short-lived-feature-branches/),
-then that branch is at risk of not being short-lived. It is at risk of being more and more like a release branch
-under active development, and not short at all.
+동일한 [단기 기능 브랜치](/short-lived-feature-branches/)에 한 명 이상의 개발자(그리고 개발자의 페어링 파트너)가 있다면, 해당 브랜치는 단기간이 아닐 위험이 있습니다.
+활발한 개발 중인 릴리스 브랜치와 점점 더 비슷해질 위험이 있으며, 전혀 짧지 않습니다.
 
-There is a risk too, that a developer may choose to pull changes to their workstation **from a short-lived feature
-branch** rather from the trunk. They may think that the code review for that short-lived feature branch is going to take
-too long, or they need the changes before they are ready. Unfortunately, there is no way that the current generation of
-code portals can prevent people pulling changes from non-trunk branches.
+개발자가 트렁크가 아닌 **단기 기능 브랜치**에서 자신의 워크스테이션으로 변경 사항을 가져올 위험도 있습니다.
+해당 단기 기능 브랜치에 대한 코드 리뷰가 너무 오래 걸릴 것이라고 생각하거나, 준비되기 전에 변경 사항이 필요하다고 생각할 수 있습니다.
+불행히도 현재 세대의 코드 포털에서는 사람들이 트렁크가 아닌 브랜치에서 변경 사항을 가져오는 것을 방지할 방법이 없습니다.
 
 ## Every day not being the same for developers.
 
-Developers take stories or tasks from the backlog, implement them with tests, and push them through code review and quality checks
-into the shared trunk. They don't slow down that activity as they get closer to a release date. At least the majority do not. A very
-small subset of the development team may focus on the release candidates being made from the release branch (if that
-branch exists at all), and towards fixes in the trunk that will be cherry-picked into that branch. For most of the team, though,
-every day looks the same. Also proximity to a release does not slow down the rate at which changes are being pushed into the
-trunk. **There is certainly no "code freeze" with Trunk-Based Development**, as team leadership focuses on protecting the
-majority of developers from the distraction of release preparation. If that protection is missing, something needs
-fine-tuning, and the branching model could be it.
+개발자들은 백로그에서 스토리나 작업을 가져와서 테스트와 함께 구현하고, 코드 리뷰와 품질 검사를 거쳐 공유 트렁크로 푸시합니다.
+릴리스 날짜에 가까워져도 그 활동을 늦추지 않습니다. 적어도 대부분은 그렇지 않습니다. 개발 팀의 매우 작은 부분집합이 릴리스 브랜치에서 만들어지는
+릴리스 후보(해당 브랜치가 전혀 존재한다면)와 그 브랜치로 체리픽될 트렁크의 수정 사항에 집중할 수 있습니다.
+하지만 팀의 대부분에게는 매일이 동일하게 보입니다. 또한 릴리스에 근접한다고 해서 트렁크로 변경 사항이 푸시되는 속도가 느려지지도 않습니다.
+**트렁크 기반 개발에는 확실히 "코드 동결"이 없습니다**. 팀 리더십이 대부분의 개발자를 릴리스 준비의 방해 요소로부터 보호하는 데 집중하기 때문입니다.
+그 보호가 빠져있다면 무언가 미세 조정이 필요하며, 브랜칭 모델이 그것일 수 있습니다.
 
 ## Keeping a single release branch
 
-If you are making a release branch, you should not keep it alive for a series of major releases. You principal
-mechanism to land code on that branch is the branch creation itself. After that only cherry picks for bug
-fixes as found. Even then they should diminish over time. If release branches is your model then the reality should
-be that pressure mounts to create a new release branch (from trunk), and evidence is that there is no more
-cherry-picks from trunk to the old release branch. In terms of release you might have witnessed releases 1.1, 1.1.1 and 1.1.2 be done from tags on that release branch, but the cherry picks should diminish to zero over time, and activity reconvene around an newer release branch - for the 1.2 release probably.
+릴리스 브랜치를 만들고 있다면, 일련의 주요 릴리스를 위해 그것을 살려두어서는 안 됩니다. 해당 브랜치에 코드를 착륙시키는 주된 메커니즘은
+브랜치 생성 자체입니다. 그 후에는 발견된 버그 수정을 위한 체리픽만 있습니다. 그마저도 시간이 지나면서 줄어들어야 합니다.
+릴리스 브랜치가 모델이라면 현실은 새로운 릴리스 브랜치를 (트렁크에서) 생성하라는 압력이 증가하고, 기존 릴리스 브랜치로 트렁크에서
+더 이상 체리픽이 없다는 증거가 있어야 합니다. 릴리스 측면에서 해당 릴리스 브랜치의 태그에서 릴리스 1.1, 1.1.1, 1.1.2가 완료되는 것을
+목격했을 수 있지만, 체리픽은 시간이 지나면서 0으로 줄어들어야 하고, 활동은 새로운 릴리스 브랜치 - 아마도 1.2 릴리스를 위해 -
+주변에서 재회집해야 합니다.
 
 ## Merge from one release branch to another release branch
 
-We only merge from trunk to release branches (if we branch at all), and then only a small percentage of the
-commits to trunk, and only using the cherry-pick method of merging.  Sure, two release branches could be in
-play for short periods of time, but the team should cherry-pick merge from trunk to two different branches.
-In some VCS tools (Perforce and Subversion) those can be in the same atomic commit, but that is not
-strictly necessary.
+우리는 (브랜치를 한다면) 트렁크에서 릴리스 브랜치로만 병합하며, 그것도 트렁크 커밋의 작은 비율만, 그리고 체리픽 병합 방법만 사용합니다.
+물론 두 개의 릴리스 브랜치가 짧은 기간 동안 활성화될 수 있지만, 팀은 트렁크에서 두 개의 다른 브랜치로 체리픽 병합해야 합니다.
+일부 VCS 도구(Perforce와 Subversion)에서는 동일한 원자적 커밋에서 할 수 있지만, 그것이 꼭 필요한 것은 아닙니다.
 
 ## Merge everything back from a release branch at the end of the release branch
 
-Bug fixing on the release branch? If yes, then that is covered above. If you are not doing that then you have no need
-to merge anything back from the release branch - you can just delete it after you're sure there will not be any more
-releases from it.
+릴리스 브랜치에서 버그 수정을 하고 있나요? 그렇다면 위에서 다루었습니다. 그렇게 하지 않고 있다면 릴리스 브랜치에서 다시 병합할 필요가 없습니다
+- 더 이상 릴리스가 없을 것이라고 확신한 후에 그냥 삭제하면 됩니다.

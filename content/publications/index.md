@@ -1,10 +1,10 @@
 ---
 date: 2017-01-01T20:08:11+01:00
-title: Publications
+title: 출판물
 weight: 131
 ---
 
-## Books promoting Trunk-Based Development
+## 트렁크 기반 개발을 지지하는 도서
 
 <hr/>
 
@@ -105,7 +105,7 @@ Translations: <a href="http://www.amazon.cn/gp/product/B005V9BB1M?tag=contindeli
     <br clear="all"/>
 </div>
 
-## Reports promoting Trunk-Based Development
+## 트렁크 기반 개발을 지지하는 보고서
 
 <hr/>
 
@@ -140,13 +140,12 @@ Translations: <a href="http://www.amazon.cn/gp/product/B005V9BB1M?tag=contindeli
 <div>
     <img width="89" src="2015_state_of_devops.png" style="float:left; padding-right:10px"/>
     <p>
-        <em>A survey of thousands of software development professionals distilled into a report that determines
-        practices for the highest achieving organizations</em><br/>
-        <span style="font-size: 120%">&ldquo;</span>It was gratifying, though unsurprising, to find that deployment pain was
-        predicted by whether the key continuous delivery practices had been
-        implemented: comprehensive test and deployment automation, the
-        use of continuous integration including Trunk-Based Development, and
-        version control of everything required to reproduce production environments<span style="font-size: 120%">&rdquo;</span>
+        <em>수천 명의 소프트웨어 개발 전문가들에 대한 조사를 바탕으로 최고 성과를 달성하는 조직의
+        관행을 결정하는 보고서로 정리됨</em><br/>
+        <span style="font-size: 120%">&ldquo;</span>배포 고통이 핵심적인 지속적 배포 관행의 구현 여부에 따라
+        예측된다는 사실을 발견한 것은 놀랍지는 않았지만 만족스러웠습니다:
+        포괄적인 테스트 및 배포 자동화, 트렁크 기반 개발을 포함한 지속적 통합의 사용,
+        그리고 프로덕션 환경을 재생산하는 데 필요한 모든 것의 버전 관리<span style="font-size: 120%">&rdquo;</span>
         <br/>by Puppet Labs
         <br/>
         <a href="https://puppet.com/resources/white-paper/2015-state-devops-report"><strong>Puppet's download form for the report</strong></a>
@@ -159,16 +158,16 @@ Translations: <a href="http://www.amazon.cn/gp/product/B005V9BB1M?tag=contindeli
 <div>
     <img width="135" src="2016_state_of_devops.png" style="float:left; padding-right:10px"/>
     <p>
-        <em>As their 2015 report, a survey of thousands of software development professionals distilled into a report that determines
-        practices for the highest achieving organizations</em><br/>
-        <span style="font-size: 120%">&ldquo;</span>The idea that developers should work in small batches
-                                                    off master [main since 2020] or trunk rather than on long-lived feature
-                                                    branches is still one of the most controversial ideas
-                                                    in the Agile canon, despite the fact it is the norm in
-                                                    high-performing organizations such as Google.
-                                                    Indeed, many practitioners express surprise that this
-                                                    practice is in fact implied by continuous integration,
-                                                    but it is: The clue is in the word 'integration.'<span style="font-size: 120%">&rdquo;</span>
+        <em>2015년 보고서와 마찬가지로, 수천 명의 소프트웨어 개발 전문가들에 대한 조사를 바탕으로
+        최고 성과를 달성하는 조직의 관행을 결정하는 보고서로 정리됨</em><br/>
+        <span style="font-size: 120%">&ldquo;</span>개발자들이 장기간 지속되는 기능 브랜치가 아닌
+                                                    master[2020년 이후 main]나 trunk에서 소규모 배치로
+                                                    작업해야 한다는 아이디어는 Google과 같은 고성능
+                                                    조직에서는 일반적임에도 불구하고 여전히
+                                                    애자일 규범에서 가장 논란이 많은 아이디어 중
+                                                    하나입니다. 실제로 많은 실무자들은 이 관행이
+                                                    사실상 지속적 통합에 의해 암시된다는 사실에
+                                                    놀라움을 표현하지만, 그렇습니다: 단서는 '통합'이라는 단어에 있습니다.<span style="font-size: 120%">&rdquo;</span>
         <br/>by Puppet Labs
         <br/>
         <a href="https://puppet.com/resources/white-paper/2016-state-of-devops-report"><strong>Puppet's download form for the report</strong></a>
@@ -181,15 +180,14 @@ Translations: <a href="http://www.amazon.cn/gp/product/B005V9BB1M?tag=contindeli
 <div>
     <img width="135" src="2017_state_of_devops.png" style="float:left; padding-right:10px"/>
     <p>
-        <em>As their 2016 report, a survey of thousands of software development professionals distilled into a report that determines
-        practices for the highest achieving organizations</em><br/>
-        <span style="font-size: 120%">&ldquo;</span>Last year, we investigated the role that trunk-based
-                                                    development plays in continuous delivery. While our
-                                                    experience shows that developers in high-performing
-                                                    teams work in small batches and develop off of trunk
-                                                    or master [main since 2020], rather than long-lived feature branches,
-                                                    many practitioners in the industry routinely work in
-                                                    branches or forks.<span style="font-size: 120%">&rdquo;</span>
+        <em>2016년 보고서와 마찬가지로, 수천 명의 소프트웨어 개발 전문가들에 대한 조사를 바탕으로
+        최고 성과를 달성하는 조직의 관행을 결정하는 보고서로 정리됨</em><br/>
+        <span style="font-size: 120%">&ldquo;</span>작년에 우리는 트렁크 기반 개발이 지속적 배포에서
+                                                    수행하는 역할을 조사했습니다. 우리의 경험에 따르면
+                                                    고성능 팀의 개발자들은 장기간 지속되는 기능 브랜치가
+                                                    아닌 trunk나 master[2020년 이후 main]에서 소규모
+                                                    배치로 작업하고 개발하지만, 업계의 많은 실무자들은
+                                                    일상적으로 브랜치나 포크에서 작업합니다.<span style="font-size: 120%">&rdquo;</span>
         <br/>by Puppet Labs
         <br/>
         <a href="https://puppet.com/resources/whitepaper/state-of-devops-report"><strong>Puppet's download form for the report</strong></a>

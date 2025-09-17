@@ -1,132 +1,130 @@
 ---
 date: 2016-01-01T09:42:02+05:00
-title: Five-minute overview
+title: 5분 개요
 weight: 11
 ---
 
-## Distance
+## 거리
 
 {{< quote title="Branches create distance between developers and we do not want that" >}}
 &mdash; Frank Compagner, Guerrilla Games
 {{< /quote >}}
 
-Assuming any network-accessible source control, physical distance is mitigated by AV technologies including 
-screen sharing. So we will not worry about that so much these days.
+네트워크에 접근 가능한 어떤 소스 제어 시스템이든 상관없이, 물리적 거리는 화면 공유를 포함한
+AV 기술에 의해 완화됩니다. 따라서 요즘에는 그런 것에 대해 크게 걱정하지 않아도 됩니다.
 
-Frank's 'distance' is about the distance to the integration of code from multiple components/modules/sub-teams for a 
-binary that could be deployed or shipped. The problematic distance is to code not yet in the single shared branch, 
-that might:
+Frank의 '거리'는 배포하거나 출시할 수 있는 바이너리를 위해 여러 컴포넌트/모듈/서브팀의 코드를
+통합하는 것까지의 거리를 의미합니다. 문제가 되는 거리는 아직 하나의 공유 브랜치에 없는 코드까지의 거리입니다.
+이런 코드는 다음과 같은 문제를 야기할 수 있습니다:
 
-* break something unexpected once merged
-* be difficult to merge in.
-* not show that work was duplicated until it is merged
-* not show problems of incompatibility/undesirability that does not break the build
+* 병합되면 예상치 못한 문제를 일으킬 수 있음
+* 병합하기 어려울 수 있음
+* 작업이 중복되었음을 병합될 때까지 보여주지 않음
+* 빌드를 깨뜨리지 않지만 호환성/바람직하지 않은 문제를 병합될 때까지 보여주지 않음
 
-Trunk-Based Development is a branching model that reduces this distance to the minimum. 
+트렁크 기반 개발(Trunk-Based Development)은 이러한 거리를 최소화하는 브랜칭 모델입니다. 
  
-## What it is
+## 무엇인가
 
-{{< note title="Notes" >}}
-* Use of "Developers" throughout this site, means "QA-automators" for the same buildable thing, too.
-* When we say 'the trunk' on this site, it is just a branch in a single repository that developers in a team are focusing on 
-for development. It may be called 'main'. That hints at the fact that the branch in question may literally not be 
-called 'trunk' at all.
+{{< note title="참고" >}}
+* 이 사이트 전체에서 "개발자"라는 용어는 같은 빌드 가능한 것에 대한 "QA 자동화 담당자"도 포함합니다.
+* 이 사이트에서 '트렁크'라고 할 때, 이는 팀의 개발자들이 개발에 집중하고 있는 단일 저장소의 브랜치일 뿐입니다.
+'main'이라고 불릴 수도 있습니다. 이는 해당 브랜치가 문자 그대로 'trunk'라고 불리지 않을 수도 있다는
+사실을 암시합니다.
 {{< /note >}}
 
-There are many deciding factors before a development team settles on Trunk-Based Development, but here is a short overview 
-of the practices if they do:
+개발팀이 트렁크 기반 개발을 채택하기 전에는 많은 결정 요인들이 있습니다. 하지만 만약 채택한다면
+다음은 그 관행들에 대한 간단한 개요입니다:
 
-### Releasability of work in progress
+### 진행 중인 작업의 릴리스 가능성
 
-Trunk-Based Development will always be **release ready**
+트렁크 기반 개발은 항상 **릴리스 준비 상태**를 유지합니다.
 
-If an executive manager visited the development team and commanded "Competitor X has launched feature Y, go 
-live now with what we have", the worst response would be "give us one hour". The development team might have been very 
-busy with tricky or even time-consuming tasks (therefore partially complete), but in an hour, they are able to go live 
-with something just stabilized from the trunk. Perhaps they can do it in less than an hour. The rule, though, is to **never break 
-the build**, and **always be release ready** because the CIO or the business may surprise you.
+만약 임원 관리자가 개발팀을 방문해서 "경쟁사 X가 기능 Y를 출시했으니, 우리가 가진 것으로 지금 당장
+라이브로 가라"고 명령한다면, 최악의 응답은 "한 시간만 주세요"일 것입니다. 개발팀은 까다롭거나 심지어
+시간이 많이 걸리는 작업들(따라서 부분적으로 완료된)로 매우 바쁠 수 있지만, 한 시간 안에 트렁크에서
+방금 안정화된 것으로 라이브에 올릴 수 있어야 합니다. 아마도 한 시간보다 더 짧은 시간에 할 수도 있을 것입니다.
+하지만 규칙은 **빌드를 절대 깨뜨리지 않고**, CIO나 비즈니스가 당신을 놀라게 할 수 있기 때문에 **항상 릴리스 준비 상태를 유지하는** 것입니다.
 
-#### Where releases happen
+#### 릴리스가 발생하는 곳
 
-A key facilitating rule is that Trunk-Based Development teams exclusively **either** release directly from the 
-trunk - see [release from trunk](/release-from-trunk/), **or** they make a branch from the trunk specifically for 
-the actual release. See [Branch for release](/branch-for-release/).
-Teams with a higher release cadence do the former, and those with a lower release cadence do the latter. 
+핵심적인 촉진 규칙은 트렁크 기반 개발팀이 **오직** 트렁크에서 직접 릴리스하거나 -
+[트렁크에서 릴리스](/release-from-trunk/) 참고, **또는** 실제 릴리스를 위해 트렁크에서 특별히 브랜치를
+만든다는 것입니다. [릴리스를 위한 브랜치](/branch-for-release/) 참고.
+더 높은 릴리스 주기를 가진 팀은 전자를 하고, 더 낮은 릴리스 주기를 가진 팀은 후자를 합니다. 
 
-### Checking out / cloning
+### 체크아웃 / 클론
 
-All developers in a team working on an application/service, clone and checkout from the trunk. They will 
-update/pull/sync from that branch many times a day, **knowing** that the build passes. Their fast 
-source-control system means that their delays are a matter of a few seconds for this operation. They are now 
-integrating their teammates' commits on an hour-by-hour basis.
+애플리케이션/서비스를 작업하는 팀의 모든 개발자들은 트렁크에서 클론하고 체크아웃합니다. 그들은
+빌드가 통과한다는 것을 **알고** 있기 때문에 하루에 여러 번 해당 브랜치에서 업데이트/풀/동기화를 할 것입니다.
+빠른 소스 제어 시스템은 이 작업에 대한 지연이 몇 초 정도라는 것을 의미합니다. 이제 그들은
+시간 단위로 팀원들의 커밋을 통합하고 있습니다.
 
-### Committing
+### 커밋
 
-Similarly, developers completing a piece of development work (changes to source code), that does not 
-break the build, will commit it back to the trunk. That it does not break the build should be provable. The granularity of that commit (how many a developer 
-would implicitly do a day) can vary and is learned through experience, but commits are typically small.
+마찬가지로, 빌드를 깨뜨리지 않는 개발 작업 한 조각(소스 코드 변경)을 완료한 개발자는
+이를 트렁크에 다시 커밋할 것입니다. 빌드를 깨뜨리지 않는다는 것은 증명 가능해야 합니다. 그 커밋의 세분성
+(개발자가 하루에 암묵적으로 할 수 있는 횟수)은 다양할 수 있고 경험을 통해 학습되지만, 커밋은 일반적으로 작습니다.
 
-The developer needs to run the build, to prove that they did not break anything with the commit **before** the commit
-is pushed anywhere. They might have to do an update/pull/sync before they commit/push the changes back to the team's 
-version control server, and additional builds too. There's a risk of a race condition there, but let us assume that is not 
-going to happen for most teams.
+개발자는 커밋이 어디든 푸시되기 **전에** 커밋으로 인해 아무것도 깨뜨리지 않았다는 것을 증명하기 위해
+빌드를 실행해야 합니다. 팀의 버전 제어 서버에 변경 사항을 커밋/푸시하기 전에 업데이트/풀/동기화를 해야 할 수도 있고,
+추가 빌드도 해야 할 수도 있습니다. 거기에는 경합 조건(race condition)의 위험이 있지만, 대부분의 팀에게는
+그런 일이 일어나지 않을 것이라고 가정해 봅시다.
 
-### Code Reviews
+### 코드 리뷰
 
-The developer needs to get the commit reviewed. Some teams will count the fact that the code was 'pair programmed' 
-as an automatic review. Other teams will follow a conventional design where the commit is marshaled
-for review before landing in the trunk. In modern portal solutions, marshaled nearly always means a branch/fork (Pull
-Request) that is visible to the team.
+개발자는 커밋을 리뷰받아야 합니다. 일부 팀은 코드가 '페어 프로그래밍'되었다는 사실을
+자동 리뷰로 간주할 것입니다. 다른 팀들은 커밋이 트렁크에 도달하기 전에 리뷰를 위해 정리되는
+기존의 설계를 따를 것입니다. 현대적인 포털 솔루션에서, 정리된다는 것은 거의 항상 팀에게 보이는
+브랜치/포크(Pull Request)를 의미합니다.
 
 ![](trunk_pr.png)
-([key](/key/))
+([범례](/key/))
 
-^ the speech bubbles are stylized code review comments
+^ 말풍선들은 양식화된 코드 리뷰 코멘트입니다
 
-Code review branches can (and should) be 
-deleted after the code review is complete and be very short-lived. This is tricky for teams new to Trunk Based 
-Development. 
+코드 리뷰 브랜치는 코드 리뷰가 완료된 후 삭제될 수 있고(그리고 삭제되어야 하고) 매우 짧은 생명주기를 가져야 합니다.
+이는 트렁크 기반 개발에 새로운 팀들에게는 까다로운 일입니다.
 
-Note: You want to keep 
-the commentary/approval/rejection that is part of the review for historical and auditing purposes, but you do not want to 
-keep the branch. Specifically, you do not want the developers to focus on the branch after the code review and merge back
-to the trunk.
+참고: 리뷰의 일부인 코멘트/승인/거부를 역사적이고 감사 목적을 위해 보관하고 싶어하지만,
+브랜치는 보관하고 싶지 않습니다. 특히, 개발자들이 코드 리뷰 후에 브랜치에 집중하고 트렁크로
+다시 병합하는 것을 원하지 않습니다.
 
-## A safety net
+## 안전망
 
-[Continuous Integration](/continuous-integration/) (CI) daemons are set up to watch the trunk (and the 
-[short-lived feature branches](/short-lived-feature-branches/) used in review), and as quickly and completely as possible 
-loudly/visibly inform the team that the trunk is broken.  Some teams will lock the trunk and roll-back changes. Others 
-will allow the CI server to do that automatically.
+[지속적 통합](/continuous-integration/) (CI) 데몬은 트렁크(그리고 리뷰에 사용되는
+[단기 기능 브랜치](/short-lived-feature-branches/))를 감시하도록 설정되어, 가능한 한 빠르고 완전하게
+트렁크가 깨졌다는 것을 팀에게 크게/눈에 띄게 알립니다. 일부 팀은 트렁크를 잠그고 변경 사항을 롤백할 것입니다.
+다른 팀들은 CI 서버가 자동으로 그것을 하도록 허용할 것입니다.
 
 ![](5trunk1.png)
-([key](/key/))
+([범례](/key/))
 
-The high bar is verifying the commit before it lands in the trunk. Short-lived Pull Request branches are the modern
-place for that.
+높은 기준은 커밋이 트렁크에 도달하기 전에 검증하는 것입니다. 단기 Pull Request 브랜치가
+그것을 위한 현대적인 장소입니다.
  
-## Developer team commitments
+## 개발팀 약속
 
-As stated, developers are pledging to be rigorous and not break the build. They're also going to need to consider 
-the impact of their potentially larger commits, especially where renames or moves were wholesale, and adopt techniques
-to allow those changes to be more easily consumed by teammates.
+앞서 언급했듯이, 개발자들은 엄격하게 행동하고 빌드를 깨뜨리지 않겠다고 서약하고 있습니다. 그들은 또한
+잠재적으로 더 큰 커밋의 영향, 특히 이름 변경이나 이동이 대량으로 일어나는 경우를 고려해야 하고,
+팀원들이 그러한 변경 사항을 더 쉽게 소화할 수 있도록 하는 기법들을 채택해야 할 것입니다.
 
-## Drilling into 'Distance'
+## '거리' 자세히 살펴보기
 
-Problematic 'distance' has a few tangible examples:
+문제가 되는 '거리'에는 몇 가지 구체적인 예가 있습니다:
 
-* Late merges of development that happened more than a couple of days ago
-  * Difficult merges in particular
-* A breaking build that lowers development team throughput, and diverts resources while it is being fixed
+* 며칠 전에 일어난 개발의 늦은 병합
+  * 특히 어려운 병합
+* 개발팀 처리량을 낮추고 수정되는 동안 리소스를 전용하는 빌드 실패
 
-# References elsewhere
+# 기타 참고자료
 
-<a id="showHideRefs" href="javascript:toggleRefs();">show references</a>
+<a id="showHideRefs" href="javascript:toggleRefs();">참고자료 보기</a>
 
 <div>
     <table style="border: 0; box-shadow: none">
         <tr>
-            <td style="padding: 2px" valign="top">03 Sep 2009, MartinFowler.com article</td>
+            <td style="padding: 2px" valign="top">2009년 9월 3일, MartinFowler.com 기사</td>
         </tr>
         <tr>
             <td style="border-top: 0px; padding: 2px" valign="top"><a href="https://martinfowler.com/bliki/FeatureBranch.html">FeatureBranch</a></td>
@@ -134,7 +132,7 @@ Problematic 'distance' has a few tangible examples:
     </table>
     <table style="border: 0; box-shadow: none">
         <tr>
-            <td style="padding: 2px" valign="top">16 Jun 2015, Blog Entry</td>
+            <td style="padding: 2px" valign="top">2015년 6월 16일, 블로그 게시물</td>
         </tr>
         <tr>
             <td style="border-top: 0px; padding: 2px" valign="top"><a href="http://www.alwaysagileconsulting.com/articles/organisation-pattern-trunk-based-development">Organization Pattern: Trunk-Based Development</a></td>
@@ -142,7 +140,7 @@ Problematic 'distance' has a few tangible examples:
     </table>
     <table style="border: 0; box-shadow: none">
         <tr>
-            <td style="padding: 2px" valign="top">04 Oct 2016, Blog Entry</td>
+            <td style="padding: 2px" valign="top">2016년 10월 4일, 블로그 게시물</td>
         </tr>
         <tr>
             <td style="border-top: 0px; padding: 2px" valign="top"><a href="https://www.michielrook.nl/2016/10/branches-considered-harmful/">Branches considered harmful</a></td>
